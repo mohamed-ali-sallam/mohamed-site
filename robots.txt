@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamed-ali-sallam.github.io/mohamed-site/sitemap.xml

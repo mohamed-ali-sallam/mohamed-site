@@ -1,0 +1,491 @@
+/* محمد سلام — تفاعلات الموقع (نسخة ٢) */
+(function () {
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+  var AR_D = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR_D[+d]; }); }
+
+  /* ---------- القائمة ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- توست ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    var s = toastEl.querySelector('span');
+    if (s) s.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
+  }
+
+  /* ---------- الذكر ---------- */
+  var DHIKR = [
+    'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+    'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+    'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',
+    'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
+    'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+    'رَبِّ زِدْنِي عِلْمًا'
+  ];
+  var box = document.getElementById('dhikr');
+  var text = document.getElementById('dhikr-text');
+  if (box && text) {
+    var idx = -1, hideTimer = null, shown = false, autoMode = false;
+    var AUTO_MS = 2000;                    /* الذكر المفاجئ: ثانيتين ويختفي لوحده */
+    var MANUAL_MS = 16000;                 /* اللي بيتفتح بالإيد بيفضل شوية */
+    var COOLDOWN_MS = 6 * 60 * 60 * 1000;  /* المفاجئ: مرة كل ٦ ساعات على الأكثر */
+    var SHORT_IDX = [0, 2, 3, 4, 5];       /* القصيرة اللي تتقرا في ثانيتين */
+
+    function pick(shortOnly) {
+      var pool = shortOnly ? SHORT_IDX : DHIKR.map(function (_, i) { return i; });
+      var n = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && n === idx) n = pool[(pool.indexOf(n) + 1) % pool.length];
+      idx = n;
+      text.textContent = DHIKR[n];
+    }
+    function place() {
+      var head = document.querySelector('.site-header');
+      var top = 76;
+      if (head) {
+        var r = head.getBoundingClientRect();
+        if (r.height) top = Math.round(r.height) + 10;
+      }
+      box.style.top = top + 'px';
+    }
+    function armHide(ms) {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, ms);
+    }
+    function show(mode) {
+      if (shown) return;
+      shown = true;
+      autoMode = mode === 'auto';
+      if (autoMode) box.classList.add('is-auto'); else box.classList.remove('is-auto');
+      pick(autoMode);
+      place();
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('dhikr-open');
+      try { localStorage.setItem('ms.dhikrAt', String(Date.now())); } catch (err) {}
+      armHide(autoMode ? AUTO_MS : MANUAL_MS);
+    }
+    function hide() {
+      shown = false;
+      clearTimeout(hideTimer);
+      box.classList.remove('is-open');
+      box.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('dhikr-open');
+    }
+
+    var close = box.querySelector('.dhikr-close');
+    var next = box.querySelector('.dhikr-next');
+    if (close) close.addEventListener('click', hide);
+    if (next) next.addEventListener('click', function () { pick(false); armHide(MANUAL_MS); });
+    box.addEventListener('mouseenter', function () { if (!autoMode) clearTimeout(hideTimer); });
+    box.addEventListener('mouseleave', function () { if (!autoMode) armHide(MANUAL_MS); });
+    box.addEventListener('focusin', function () { if (!autoMode) clearTimeout(hideTimer); });
+    box.addEventListener('focusout', function () { if (!autoMode) armHide(MANUAL_MS); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && shown) hide();
+    });
+    window.addEventListener('resize', function () { if (shown) place(); });
+
+    var lastSeen = 0;
+    try { lastSeen = parseInt(localStorage.getItem('ms.dhikrAt') || '0', 10) || 0; } catch (err) {}
+    if (Date.now() - lastSeen > COOLDOWN_MS) {
+      var armed = false;
+      setTimeout(function () {
+        armed = true;
+        if (window.scrollY > 240) show('auto');
+      }, 45000 + Math.random() * 45000);
+      window.addEventListener('scroll', function () {
+        if (armed && !shown && window.scrollY > 240) show('auto');
+      }, { passive: true });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dhikr-open]'), function (b) {
+      b.addEventListener('click', function () { show('manual'); });
+    });
+    window.showDhikr = function () { show('manual'); };
+  }
+
+  /* ---------- الظهور عند التمرير ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reveals.length) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      reveals.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var ticking = false;
+      var checkReveals = function () {
+        ticking = false;
+        var vh = window.innerHeight || 800;
+        for (var k = 0; k < reveals.length; k++) {
+          var el = reveals[k];
+          if (el.classList.contains('is-in')) continue;
+          var r = el.getBoundingClientRect();
+          if (r.top < vh * 0.94) {
+            var parent = el.parentElement;
+            var i = 0;
+            if (parent) {
+              var sibs = Array.prototype.filter.call(parent.children, function (c) {
+                return c.classList && c.classList.contains('reveal');
+              });
+              i = sibs.indexOf(el);
+            }
+            el.style.setProperty('--d', String(Math.min(i < 0 ? 0 : i, 5)));
+            el.classList.add('is-in');
+          }
+        }
+      };
+      var onRevealScroll = function () {
+        if (ticking) return;
+        ticking = true;
+        (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(checkReveals);
+      };
+      window.addEventListener('scroll', onRevealScroll, { passive: true });
+      window.addEventListener('resize', onRevealScroll);
+      window.addEventListener('load', checkReveals);
+      checkReveals();
+    }
+  }
+
+  /* ---------- بنك الأسئلة ---------- */
+  var KEYS = ['أ', 'ب', 'ج', 'د'];
+  var QSTATE = {};
+
+  function setsOf(data) {
+    if (data.sets && data.sets.length) return data.sets;
+    return [{ id: 'main', title: 'الأسئلة', questions: data.questions || [], essays: data.essays || [] }];
+  }
+  function bestKey(slug) { return 'quizBest:' + slug; }
+  function getBest(slug) {
+    try { var v = localStorage.getItem(bestKey(slug)); return v === null ? null : parseInt(v, 10); }
+    catch (e) { return null; }
+  }
+  function setBest(slug, score) {
+    var b = getBest(slug);
+    if (b !== null && b >= score) return b;
+    try { localStorage.setItem(bestKey(slug), String(score)); } catch (e) {}
+    return score;
+  }
+  function verdict(pct) {
+    if (pct >= 80) return 'ماشي صح — المادة دي في جيبك.';
+    if (pct >= 60) return 'كويس، ومحتاج مراجعة بسيطة على اللي غلطت فيه.';
+    if (pct >= 40) return 'لسه بدري — راجع الملخص وجرّب تاني.';
+    return 'متقلش، دي أسئلة نموذجية — ابدأ بالشرح وبعدين ارجع.';
+  }
+
+  /* ---------- الأسئلة المقالية (بتتبع المجموعة المفتوحة) ---------- */
+  function renderEssays(slug) {
+    var box = document.querySelector('[data-essays="' + slug + '"]');
+    if (!box) return;
+    var st = QSTATE[slug];
+    var list = (st && st.sets[st.idx] && st.sets[st.idx].essays) || [];
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map(function (e, n) {
+      return '<li class="essay"><h3><span class="essay-n">' + ar(n + 1) + '</span><span>' + e.q + '</span></h3>' +
+        '<button type="button" class="essay-btn" aria-expanded="false">شوف الإجابة النموذجية</button>' +
+        '<div class="essay-a" hidden>' + e.answer + '</div></li>';
+    }).join('');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-essays]'), function (box) {
+    var slug = box.getAttribute('data-essays');
+    var data = (window.QUIZ_DATA || {})[slug];
+    if (data && !QSTATE[slug]) QSTATE[slug] = { sets: setsOf(data), idx: 0 };
+    renderEssays(slug);
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.essay-btn');
+      if (!b) return;
+      var a = b.nextElementSibling;
+      var opening = a.hidden;
+      a.hidden = !opening;
+      b.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      b.textContent = opening ? 'اخفي الإجابة' : 'شوف الإجابة النموذجية';
+    });
+  });
+
+  /* ---------- محرك الكويز ---------- */
+  function initQuiz(root) {
+    var slug = root.getAttribute('data-quiz');
+    var data = (window.QUIZ_DATA || {})[slug];
+    if (!data) { root.innerHTML = '<p class="quiz-empty">الأسئلة هتتضاف هنا قريب.</p>'; return; }
+    var sets = setsOf(data);
+    var si = 0, qs = [], i = 0, score = 0, locked = false, choices = [];
+    QSTATE[slug] = { sets: sets, idx: 0 };
+
+    function setBestShown() { return getBest(slug); }
+
+    function renderQuestion() {
+      var q = qs[i];
+      choices = q.t === 'tf' ? ['صح', 'غلط'] : q.opts;
+      var opts = choices.map(function (o, k) {
+        return '<li><button type="button" class="opt" data-i="' + k + '">' +
+          '<span class="opt-key">' + KEYS[k] + '</span><span class="opt-t">' + o + '</span></button></li>';
+      }).join('');
+      root.innerHTML =
+        '<div class="quiz-top">' +
+          '<span class="quiz-progress">سؤال ' + ar(i + 1) + ' من ' + ar(qs.length) + '</span>' +
+          '<div class="quiz-track"><span style="width:' + Math.round((i / qs.length) * 100) + '%"></span></div>' +
+          '<span class="quiz-score">' + ar(score) + ' صح</span>' +
+        '</div>' +
+        (q.t === 'tf' ? '<span class="quiz-type">صح / غلط</span>' : '') +
+        '<h3 class="quiz-q">' + q.q + '</h3>' +
+        '<ul class="quiz-opts">' + opts + '</ul>' +
+        '<div class="quiz-fb" hidden aria-live="polite"></div>' +
+        '<div class="quiz-foot"><button type="button" class="btn btn-primary quiz-next" disabled>السؤال التالي</button></div>';
+      locked = false;
+    }
+
+    function answer(k) {
+      if (locked) return;
+      locked = true;
+      var q = qs[i];
+      var opts = root.querySelectorAll('.opt');
+      Array.prototype.forEach.call(opts, function (b) {
+        var bi = +b.getAttribute('data-i');
+        b.disabled = true;
+        if (bi === q.a) b.classList.add('is-right');
+        else if (bi === k) b.classList.add('is-wrong');
+        else b.classList.add('is-dim');
+      });
+      var right = k === q.a;
+      if (right) score++;
+      var sc = root.querySelector('.quiz-score');
+      if (sc) sc.textContent = ar(score) + ' صح';
+      var fb = root.querySelector('.quiz-fb');
+      if (fb) {
+        fb.hidden = false;
+        fb.className = 'quiz-fb ' + (right ? 'is-right' : 'is-wrong');
+        fb.innerHTML = '<span class="fb-head">' + (right ? 'صح ✔' : 'الإجابة الصحيحة: ' + choices[q.a]) + '</span>' +
+          (q.why ? q.why : '');
+      }
+      var nx = root.querySelector('.quiz-next');
+      if (nx) {
+        nx.disabled = false;
+        nx.textContent = (i === qs.length - 1) ? 'شوف نتيجتك' : 'السؤال التالي';
+        nx.focus({ preventScroll: true });
+      }
+    }
+
+    function finish() {
+      var pct = Math.round((score / qs.length) * 100);
+      var best = setBest(slug, score);
+      var setName = sets.length > 1 ? '<p class="quiz-setname">' + sets[si].title + '</p>' : '';
+      root.innerHTML =
+        '<div class="quiz-done">' +
+          '<span class="quiz-done-label">نتيجتك</span>' +
+          setName +
+          '<p class="quiz-score-big">' + ar(score) + ' <span>من ' + ar(qs.length) + '</span></p>' +
+          '<p class="quiz-msg">' + verdict(pct) + '</p>' +
+          '<p class="quiz-best">' + (best > score ? 'أحسن نتيجة ليك: ' + ar(best) + ' من ' + ar(qs.length) : 'دي أحسن نتيجة ليك لحد دلوقتي.') + '</p>' +
+          '<div class="quiz-actions">' +
+            '<button type="button" class="btn btn-primary" data-again>جرّب تاني</button>' +
+            '<a class="btn btn-ghost" href="' + ROOT + 'quizzes.html">كل بنوك الأسئلة</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function startSet() {
+      qs = sets[si].questions || [];
+      QSTATE[slug] = { sets: sets, idx: si };
+      i = 0; score = 0;
+      renderEssays(slug);
+      if (!qs.length) { root.innerHTML = '<p class="quiz-empty">الأسئلة هتتضاف هنا قريب.</p>'; return; }
+      renderQuestion();
+    }
+
+    if (sets.length > 1) {
+      var tabs = document.createElement('div');
+      tabs.className = 'quiz-tabs';
+      tabs.setAttribute('role', 'tablist');
+      tabs.innerHTML = sets.map(function (st, k) {
+        return '<button type="button" class="quiz-tab" role="tab" data-set="' + k + '" aria-selected="' + (k === 0) + '">' +
+          '<strong>' + st.title + '</strong><span>' + ar((st.questions || []).length) + ' سؤال</span></button>';
+      }).join('');
+      root.parentNode.insertBefore(tabs, root);
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('.quiz-tab');
+        if (!b) return;
+        var k = +b.getAttribute('data-set');
+        if (k === si) return;
+        si = k;
+        Array.prototype.forEach.call(tabs.children, function (c, idx) {
+          c.setAttribute('aria-selected', idx === k ? 'true' : 'false');
+        });
+        startSet();
+      });
+    }
+
+    root.addEventListener('click', function (e) {
+      var opt = e.target.closest('.opt');
+      if (opt && root.contains(opt)) { answer(+opt.getAttribute('data-i')); return; }
+      var nx = e.target.closest('.quiz-next');
+      if (nx) {
+        if (i === qs.length - 1) finish();
+        else { i++; renderQuestion(); }
+        return;
+      }
+      if (e.target.closest('[data-again]')) { startSet(); }
+    });
+
+    startSet();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-quiz]'), initQuiz);
+
+  /* ---------- البحث ---------- */
+  var sheet = document.getElementById('search-sheet');
+  var sInput = document.getElementById('search-input');
+  var sList = document.getElementById('search-results');
+  var INDEX = window.SITE_INDEX || [];
+
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var NORM = INDEX.map(function (it) {
+    return { t: it.t, s: it.s, u: it.u, n: norm(it.t + ' ' + it.s + ' ' + (it.k || '')) };
+  });
+
+  function renderResults(q) {
+    if (!sList) return;
+    var nq = norm(q);
+    if (!nq) {
+      sList.innerHTML = '<li><p class="search-empty">اكتب اسم مادة أو موضوع — وراثة، كيمياء، أسئلة، سكاشن…</p></li>';
+      return;
+    }
+    var hits = NORM.map(function (it) {
+      var tt = norm(it.t), ss = norm(it.s);
+      var rank = tt.indexOf(nq) === 0 ? 0 : (tt.indexOf(nq) !== -1 ? 1 : (ss.indexOf(nq) !== -1 ? 2 : 3));
+      return { it: it, rank: rank };
+    }).filter(function (x) { return x.it.n.indexOf(nq) !== -1; })
+      .sort(function (a, b) { return a.rank - b.rank; })
+      .slice(0, 12)
+      .map(function (x) { return x.it; });
+    if (!hits.length) {
+      sList.innerHTML = '<li><p class="search-empty">مفيش نتايج لـ«' + q + '». جرّب كلمة تانية.</p></li>';
+      return;
+    }
+    sList.innerHTML = hits.map(function (it) {
+      return '<li><a href="' + ROOT + it.u + '"><span class="r-t">' + it.t + '</span><span class="r-s">' + it.s + '</span></a></li>';
+    }).join('');
+  }
+
+  function openSearch() {
+    if (!sheet) return;
+    sheet.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    renderResults('');
+    if (sInput) { sInput.value = ''; sInput.focus(); }
+  }
+  function closeSearch() {
+    if (!sheet) return;
+    sheet.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden', 'true');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-search-open]'), function (b) {
+    b.addEventListener('click', openSearch);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-search-close]'), function (b) {
+    b.addEventListener('click', closeSearch);
+  });
+  if (sheet) {
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) closeSearch();
+      var a = e.target.closest('a');
+      if (a) closeSearch();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeSearch();
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault(); openSearch();
+      }
+    });
+  }
+  if (sInput) sInput.addEventListener('input', function () { renderResults(sInput.value); });
+
+  /* ---------- مشاركة ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (b) {
+    b.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      var title = document.title;
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { toast('اتنسخ الرابط'); })
+          .catch(function () { toast('الرابط: ' + url); });
+      } else {
+        toast('الرابط: ' + url);
+      }
+    });
+  });
+
+  /* ---------- فوق + شريط القراءة ---------- */
+  var toTop = document.querySelector('[data-to-top]');
+  var bar = document.querySelector('.read-bar span');
+  function onScroll() {
+    var sy = window.scrollY || document.documentElement.scrollTop;
+    if (toTop) toTop.classList.toggle('is-on', sy > 700);
+    if (bar) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? Math.min(100, (sy / h) * 100) : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- كمّل من حيث وقفت ---------- */
+  var cont = document.querySelector('[data-continue]');
+  if (cont) {
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem('lastSubject') || 'null'); } catch (e) {}
+    if (last && last.n && last.u) {
+      cont.href = ROOT + last.u;
+      var nm = cont.querySelector('strong');
+      if (nm) nm.textContent = last.n;
+      cont.hidden = false;
+    }
+  }
+  var cur = document.querySelector('[data-last-subject]');
+  if (cur) {
+    try {
+      localStorage.setItem('lastSubject', JSON.stringify({
+        n: cur.getAttribute('data-last-subject'),
+        u: cur.getAttribute('data-last-url')
+      }));
+    } catch (e) {}
+  }
+})();
