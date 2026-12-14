@@ -642,6 +642,13 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 [data-mode="dark"] .site-footer{background:var(--paper-2)}
 [data-mode="dark"] .dhikr-card{background:linear-gradient(170deg,#1E2A24,#16211C)}
 [data-mode="dark"] .dhikr-text{color:#DCEBE1}
+[data-mode="dark"] .continue{background:linear-gradient(160deg,var(--card),var(--paper-2));border-color:var(--line)}
+[data-mode="dark"] .continue small{color:var(--clay-ink)}
+[data-mode="dark"] .continue strong{color:var(--ink)}
+[data-mode="dark"] .continue .go{color:var(--green-700)}
+[data-mode="dark"] .quiz-track{background:var(--line)}
+[data-mode="dark"] .footer-credit .name{color:var(--green-700)}
+[data-mode="dark"] .gl-en{color:var(--green-700)}
 [data-mode="dark"] .hero-art{background:linear-gradient(165deg,#12241C,#0B1A14)}
 [data-mode="dark"] .opt{background:var(--paper-2)}
 [data-mode="dark"] .timer-time{color:var(--ink)}
