@@ -751,3 +751,9 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .qbank-verdict.is-false{background:var(--clay-soft);color:var(--clay-ink);border:1px solid var(--line-2)}
 .qbank-why{margin:10px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
 .qbank-why strong{color:var(--ink)}
+
+/* تبويب صفحتي السكشن العملي */
+.lab-tabs{display:flex;gap:8px;margin:0 0 16px}
+.lab-tab{flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
+.lab-tab:hover{border-color:var(--line-2)}
+.lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}

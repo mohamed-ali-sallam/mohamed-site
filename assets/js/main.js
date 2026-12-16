@@ -57,7 +57,7 @@
     var idx = -1, hideTimer = null, shown = false, autoMode = false;
     var AUTO_MS = 2000;                    /* الذكر المفاجئ: ثانيتين ويختفي لوحده */
     var MANUAL_MS = 16000;                 /* اللي بيتفتح بالإيد بيفضل شوية */
-    var COOLDOWN_MS = 6 * 60 * 60 * 1000;  /* المفاجئ: مرة كل ٦ ساعات على الأكثر */
+    var COOLDOWN_MS = 24 * 60 * 60 * 1000; /* المفاجئ: مرة كل يوم على الأكثر */
     var SHORT_IDX = [0, 2, 3, 4, 5];       /* القصيرة اللي تتقرا في ثانيتين */
 
     function pick(shortOnly) {
@@ -90,7 +90,8 @@
       box.classList.add('is-open');
       box.setAttribute('aria-hidden', 'false');
       document.body.classList.add('dhikr-open');
-      try { localStorage.setItem('ms.dhikrAt', String(Date.now())); } catch (err) {}
+      writeStamp();
+      markSession();
       armHide(autoMode ? AUTO_MS : MANUAL_MS);
     }
     function hide() {
@@ -114,16 +115,40 @@
     });
     window.addEventListener('resize', function () { if (shown) place(); });
 
-    var lastSeen = 0;
-    try { lastSeen = parseInt(localStorage.getItem('ms.dhikrAt') || '0', 10) || 0; } catch (err) {}
-    if (Date.now() - lastSeen > COOLDOWN_MS) {
+    /* الختم بيتحفظ في التخزين المحلي وكمان في كوكي، عشان لو المتصفح مسح
+       التخزين يفضل الذكر مش بيظهر تاني في نفس اليوم. */
+    function readStamp() {
+      try {
+        var v = localStorage.getItem('ms.dhikrAt');
+        if (v) { var n = parseInt(v, 10) || 0; if (n) return n; }
+      } catch (err) {}
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)ms_dhikr_at=(\d+)/);
+        if (m) return parseInt(m[1], 10) || 0;
+      } catch (err) {}
+      return 0;
+    }
+    function writeStamp() {
+      var t = Date.now();
+      try { localStorage.setItem('ms.dhikrAt', String(t)); } catch (err) {}
+      try { document.cookie = 'ms_dhikr_at=' + t + '; max-age=' + Math.round(COOLDOWN_MS / 1000) + '; path=/; SameSite=Lax'; } catch (err) {}
+    }
+    function seenThisSession() {
+      try { return sessionStorage.getItem('ms.dhikrSession') === '1'; } catch (err) { return false; }
+    }
+    function markSession() {
+      try { sessionStorage.setItem('ms.dhikrSession', '1'); } catch (err) {}
+    }
+
+    var lastSeen = readStamp();
+    if (!seenThisSession() && Date.now() - lastSeen > COOLDOWN_MS) {
       var armed = false;
       setTimeout(function () {
         armed = true;
-        if (window.scrollY > 240) show('auto');
-      }, 45000 + Math.random() * 45000);
+        if (!shown && !seenThisSession() && window.scrollY > 400) show('auto');
+      }, 180000 + Math.random() * 120000);
       window.addEventListener('scroll', function () {
-        if (armed && !shown && window.scrollY > 240) show('auto');
+        if (armed && !shown && !seenThisSession() && window.scrollY > 400) show('auto');
       }, { passive: true });
     }
 
