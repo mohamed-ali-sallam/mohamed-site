@@ -74,6 +74,7 @@
     function show() {
       shown = true;
       box.classList.add('is-strip', 'is-open');
+      document.body.classList.add('dhikr-open');
       box.setAttribute('aria-hidden', 'false');
       if (idx < 0) step();
       startRotate();
@@ -83,6 +84,7 @@
       shown = false;
       stopRotate();
       box.classList.remove('is-open');
+      document.body.classList.remove('dhikr-open');
       box.setAttribute('aria-hidden', 'true');
       try { sessionStorage.setItem('ms.dhikrDismissed', '1'); } catch (err) {}
     }
