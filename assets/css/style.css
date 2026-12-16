@@ -770,6 +770,8 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 /* السكشن العملي جوه خانة المادة */
 .subject-link{color:inherit}
 .subject-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
-.subject-lab{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--sage-soft);border:1px solid var(--sage);color:var(--green-800);font-size:12px;font-weight:700;transition:background .18s,color .18s,border-color .18s}
-.subject-lab::after{content:"←";font-size:13px;line-height:1}
-.subject-lab:hover{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
+.subject-lab{position:relative;z-index:2;display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:14px;color:var(--clay-ink);font-size:17px;font-weight:800;line-height:1.35;text-decoration:none}
+.subject-lab-arrow{display:block;color:var(--clay-ink);opacity:.85;transition:transform .2s ease}
+.subject-lab:hover .subject-lab-arrow{transform:translateY(3px)}
+.subject-lab:hover .subject-lab-text{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){.subject-lab{font-size:16px;margin-top:12px}}
