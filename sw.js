@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v22';
+const CACHE = 'mohamed-site-v23';
 const CORE = [
   "./",
   "./index.html",
@@ -7,6 +7,10 @@ const CORE = [
   "./labs.html",
   "./labs/genetics-videos.html",
   "./labs/genetics-questions.html",
+  "./labs/genetics.html",
+  "./labs/chemistry.html",
+  "./labs/botany.html",
+  "./labs/rural-society.html",
   "./quizzes.html",
   "./cards.html",
   "./mistakes.html",

@@ -758,6 +758,16 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .lab-tab:hover{border-color:var(--line-2)}
 .lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
 
+/* الذكر كشريط صغير في الآخر، مش نافذة */
+.dhikr.is-strip{top:auto;bottom:14px;left:50%;right:auto;transform:translateX(-50%);justify-content:center;padding:0}
+.dhikr.is-strip.is-open{transform:translateX(-50%)}
+.dhikr.is-strip .dhikr-card{display:flex;align-items:center;gap:10px;width:auto;max-width:min(620px,calc(100vw - 24px));padding:7px 10px 7px 12px;border-radius:999px;box-shadow:var(--shadow-sm);transform:none}
+.dhikr.is-strip .dhikr-card::before{display:none}
+.dhikr.is-strip .dhikr-label,.dhikr.is-strip .dhikr-actions{display:none}
+.dhikr.is-strip .dhikr-text{font-size:13.5px;line-height:1.6;text-align:start;margin:0;max-width:56ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dhikr.is-strip .dhikr-close{position:static;flex:0 0 auto;width:22px;height:22px;order:2;border:0}
+@media (max-width:560px){.dhikr.is-strip .dhikr-text{font-size:13px;max-width:calc(100vw - 88px)}.dhikr.is-strip{bottom:66px}.dhikr.is-strip .dhikr-card{padding:8px 10px 8px 12px}}
+
 /* حالة فاضية داخل أقسام المادة */
 .empty-note{margin:0;padding:16px 18px;border:1px dashed var(--line-2);border-radius:14px;background:var(--paper-2);color:var(--ink-soft);font-size:14px;line-height:1.95}
 

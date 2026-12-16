@@ -42,7 +42,7 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
   }
 
-  /* ---------- الذكر ---------- */
+  /* ---------- الذكر: شريط صغير بيدور كل ٧ ثواني ---------- */
   var DHIKR = [
     'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
     'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
@@ -54,108 +54,59 @@
   var box = document.getElementById('dhikr');
   var text = document.getElementById('dhikr-text');
   if (box && text) {
-    var idx = -1, hideTimer = null, shown = false, autoMode = false;
-    var AUTO_MS = 2000;                    /* الذكر المفاجئ: ثانيتين ويختفي لوحده */
-    var MANUAL_MS = 16000;                 /* اللي بيتفتح بالإيد بيفضل شوية */
-    var COOLDOWN_MS = 24 * 60 * 60 * 1000; /* المفاجئ: مرة كل يوم على الأكثر */
-    var SHORT_IDX = [0, 2, 3, 4, 5];       /* القصيرة اللي تتقرا في ثانيتين */
+    var idx = -1, timer = null, shown = false;
+    var ROTATE_MS = 7000;   /* كل ٧ ثواني ذكر مختلف */
 
-    function pick(shortOnly) {
-      var pool = shortOnly ? SHORT_IDX : DHIKR.map(function (_, i) { return i; });
-      var n = pool[Math.floor(Math.random() * pool.length)];
-      if (pool.length > 1 && n === idx) n = pool[(pool.indexOf(n) + 1) % pool.length];
-      idx = n;
-      text.textContent = DHIKR[n];
+    function step() {
+      idx = (idx + 1) % DHIKR.length;
+      text.textContent = DHIKR[idx];
     }
-    function place() {
-      var head = document.querySelector('.site-header');
-      var top = 76;
-      if (head) {
-        var r = head.getBoundingClientRect();
-        if (r.height) top = Math.round(r.height) + 10;
-      }
-      box.style.top = top + 'px';
+    function startRotate() {
+      if (timer) return;
+      timer = setInterval(function () {
+        if (!document.hidden) step();
+      }, ROTATE_MS);
     }
-    function armHide(ms) {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(hide, ms);
+    function stopRotate() {
+      clearInterval(timer);
+      timer = null;
     }
-    function show(mode) {
-      if (shown) return;
+    function show() {
       shown = true;
-      autoMode = mode === 'auto';
-      if (autoMode) box.classList.add('is-auto'); else box.classList.remove('is-auto');
-      pick(autoMode);
-      place();
-      box.classList.add('is-open');
+      box.classList.add('is-strip', 'is-open');
       box.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('dhikr-open');
-      writeStamp();
-      markSession();
-      armHide(autoMode ? AUTO_MS : MANUAL_MS);
+      if (idx < 0) step();
+      startRotate();
+      try { sessionStorage.removeItem('ms.dhikrDismissed'); } catch (err) {}
     }
     function hide() {
       shown = false;
-      clearTimeout(hideTimer);
+      stopRotate();
       box.classList.remove('is-open');
       box.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('dhikr-open');
+      try { sessionStorage.setItem('ms.dhikrDismissed', '1'); } catch (err) {}
     }
 
     var close = box.querySelector('.dhikr-close');
-    var next = box.querySelector('.dhikr-next');
     if (close) close.addEventListener('click', hide);
-    if (next) next.addEventListener('click', function () { pick(false); armHide(MANUAL_MS); });
-    box.addEventListener('mouseenter', function () { if (!autoMode) clearTimeout(hideTimer); });
-    box.addEventListener('mouseleave', function () { if (!autoMode) armHide(MANUAL_MS); });
-    box.addEventListener('focusin', function () { if (!autoMode) clearTimeout(hideTimer); });
-    box.addEventListener('focusout', function () { if (!autoMode) armHide(MANUAL_MS); });
+    var nextBtn = box.querySelector('.dhikr-next');
+    if (nextBtn) nextBtn.addEventListener('click', step);
+    box.addEventListener('mouseenter', stopRotate);
+    box.addEventListener('mouseleave', function () { if (shown) startRotate(); });
+    box.addEventListener('focusin', stopRotate);
+    box.addEventListener('focusout', function () { if (shown) startRotate(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && shown) hide();
     });
-    window.addEventListener('resize', function () { if (shown) place(); });
 
-    /* الختم بيتحفظ في التخزين المحلي وكمان في كوكي، عشان لو المتصفح مسح
-       التخزين يفضل الذكر مش بيظهر تاني في نفس اليوم. */
-    function readStamp() {
-      try {
-        var v = localStorage.getItem('ms.dhikrAt');
-        if (v) { var n = parseInt(v, 10) || 0; if (n) return n; }
-      } catch (err) {}
-      try {
-        var m = document.cookie.match(/(?:^|;\s*)ms_dhikr_at=(\d+)/);
-        if (m) return parseInt(m[1], 10) || 0;
-      } catch (err) {}
-      return 0;
-    }
-    function writeStamp() {
-      var t = Date.now();
-      try { localStorage.setItem('ms.dhikrAt', String(t)); } catch (err) {}
-      try { document.cookie = 'ms_dhikr_at=' + t + '; max-age=' + Math.round(COOLDOWN_MS / 1000) + '; path=/; SameSite=Lax'; } catch (err) {}
-    }
-    function seenThisSession() {
-      try { return sessionStorage.getItem('ms.dhikrSession') === '1'; } catch (err) { return false; }
-    }
-    function markSession() {
-      try { sessionStorage.setItem('ms.dhikrSession', '1'); } catch (err) {}
-    }
-
-    var lastSeen = readStamp();
-    if (!seenThisSession() && Date.now() - lastSeen > COOLDOWN_MS) {
-      var armed = false;
-      setTimeout(function () {
-        armed = true;
-        if (!shown && !seenThisSession() && window.scrollY > 400) show('auto');
-      }, 180000 + Math.random() * 120000);
-      window.addEventListener('scroll', function () {
-        if (armed && !shown && !seenThisSession() && window.scrollY > 400) show('auto');
-      }, { passive: true });
-    }
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('ms.dhikrDismissed') === '1'; } catch (err) {}
+    if (!dismissed) setTimeout(show, 900);
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-dhikr-open]'), function (b) {
-      b.addEventListener('click', function () { show('manual'); });
+      b.addEventListener('click', function () { show(); });
     });
-    window.showDhikr = function () { show('manual'); };
+    window.showDhikr = function () { show(); };
   }
 
   /* ---------- الظهور عند التمرير ---------- */
