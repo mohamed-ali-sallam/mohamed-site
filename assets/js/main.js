@@ -75,10 +75,16 @@
       shown = true;
       box.classList.add('is-strip', 'is-open');
       document.body.classList.add('dhikr-open');
+      measure();
       box.setAttribute('aria-hidden', 'false');
       if (idx < 0) step();
       startRotate();
       try { sessionStorage.removeItem('ms.dhikrDismissed'); } catch (err) {}
+    }
+    function measure() {
+      /* ارتفاع الشريط يحدد المساحة المحجوزة أسفل الصفحة */
+      var h = box.offsetHeight;
+      if (h) document.documentElement.style.setProperty('--dhikr-h', h + 'px');
     }
     function hide() {
       shown = false;
@@ -93,6 +99,7 @@
     if (close) close.addEventListener('click', hide);
     var nextBtn = box.querySelector('.dhikr-next');
     if (nextBtn) nextBtn.addEventListener('click', step);
+    window.addEventListener('resize', function () { if (shown) measure(); });
     box.addEventListener('mouseenter', stopRotate);
     box.addEventListener('mouseleave', function () { if (shown) startRotate(); });
     box.addEventListener('focusin', stopRotate);
