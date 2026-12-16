@@ -757,3 +757,10 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .lab-tab{flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
 .lab-tab:hover{border-color:var(--line-2)}
 .lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
+
+/* صورة تعبيرية لكل مادة */
+.subject-art{display:block;margin:-18px -18px 14px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.subject-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .35s ease}
+.subject-card:hover .subject-art img{transform:scale(1.03)}
+.subject-card.is-accent .subject-art{border-bottom-color:rgba(255,255,255,.14)}
+@media (prefers-reduced-motion: reduce){.subject-card:hover .subject-art img{transform:none}}

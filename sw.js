@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v13';
+const CACHE = 'mohamed-site-v14';
 const CORE = [
   "./",
   "./index.html",
@@ -42,7 +42,14 @@ const CORE = [
   "./assets/data/quizzes/botany.js",
   "./assets/data/quizzes/english.js",
   "./assets/data/quizzes/rural-society.js",
-  "./assets/data/quizzes/communication.js"
+  "./assets/data/quizzes/communication.js",
+  "./assets/img/subjects/management.webp",
+  "./assets/img/subjects/genetics.webp",
+  "./assets/img/subjects/chemistry.webp",
+  "./assets/img/subjects/botany.webp",
+  "./assets/img/subjects/english.webp",
+  "./assets/img/subjects/rural-society.webp",
+  "./assets/img/subjects/communication.webp"
 ];
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -62,7 +69,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.match(req).then(m => m || fetch(req).then(r => {
-    if (r.ok && (url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.svg'))) {
+    if (r.ok && (url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webp'))) {
       const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp));
     }
     return r;
