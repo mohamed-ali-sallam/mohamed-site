@@ -764,3 +764,11 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .subject-card:hover .subject-art img{transform:scale(1.03)}
 .subject-card.is-accent .subject-art{border-color:rgba(255,255,255,.14)}
 @media (prefers-reduced-motion: reduce){.subject-card:hover .subject-art img{transform:none}}
+
+/* السكشن العملي جوه خانة المادة */
+.subject-link{color:inherit}
+.subject-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.subject-lab{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--sage-soft);border:1px solid var(--sage);color:var(--green-800);font-size:12px;font-weight:700;transition:background .18s,color .18s,border-color .18s}
+.subject-lab::after{content:"←";font-size:13px;line-height:1}
+.subject-lab:hover{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
+.subject-card.has-lab .go{display:none}
