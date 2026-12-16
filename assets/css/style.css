@@ -725,3 +725,26 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .timer-actions .btn{width:100%}
 .timer-actions [data-timer-start]{grid-column:1 / -1}
+
+/* بنك أسئلة السكشن */
+.video-link{margin:8px 0 0!important;font-size:11.5px!important;font-weight:700}
+.video-link a{color:var(--green-700);text-decoration:none;border-bottom:1px solid var(--sage)}
+.qbank{display:grid;gap:9px;margin-top:14px}
+.qbank-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink);margin:6px 0 2px}
+.qbank-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);overflow:hidden}
+.qbank-item>summary{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;line-height:1.8;color:var(--ink)}
+.qbank-item>summary::-webkit-details-marker{display:none}
+.qbank-item>summary::after{content:"+";flex:none;margin-inline-start:auto;width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:var(--paper-2);color:var(--ink-faint);font-weight:700}
+.qbank-item[open]>summary::after{content:"–"}
+.qbank-num{flex:none;width:25px;height:25px;border-radius:8px;background:var(--sage-soft);color:var(--green-700);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+.qbank-q{min-width:0}
+.qbank-body{padding:2px 15px 14px;border-top:1px solid var(--line);margin-top:2px}
+.qbank-opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.qbank-opts li{display:flex;gap:9px;align-items:center;justify-content:space-between;font-size:12.5px;line-height:1.7;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+.qbank-opts li.is-correct{background:var(--sage-soft);border-color:var(--sage);color:var(--green-800);font-weight:700}
+.qbank-tag{flex:none;font-size:10px;font-weight:700;color:var(--green-700);background:var(--card);border:1px solid var(--sage);border-radius:999px;padding:1px 8px}
+.qbank-verdict{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px}
+.qbank-verdict.is-true{background:var(--sage-soft);color:var(--green-800);border:1px solid var(--sage)}
+.qbank-verdict.is-false{background:var(--clay-soft);color:var(--clay-ink);border:1px solid var(--line-2)}
+.qbank-why{margin:10px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
+.qbank-why strong{color:var(--ink)}
