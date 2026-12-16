@@ -53,9 +53,18 @@
   ];
   var box = document.getElementById('dhikr');
   var text = document.getElementById('dhikr-text');
+  if (box) {
+    var slot = document.createElement('div');
+    slot.className = 'dhikr-slot wrap';
+    slot.appendChild(box);
+    var main = document.getElementById('main');
+    if (main && main.firstChild) main.insertBefore(slot, main.firstChild);
+    else if (main) main.appendChild(slot);
+    else { var hd = document.querySelector('.site-header'); if (hd && hd.parentNode) hd.parentNode.insertBefore(slot, hd.nextSibling); }
+  }
   if (box && text) {
     var idx = -1, timer = null, shown = false;
-    var ROTATE_MS = 7000;   /* كل ٧ ثواني ذكر مختلف */
+    var ROTATE_MS = 15000;  /* كل ١٥ ثانية ذكر مختلف */
 
     function step() {
       idx = (idx + 1) % DHIKR.length;
@@ -75,16 +84,10 @@
       shown = true;
       box.classList.add('is-strip', 'is-open');
       document.body.classList.add('dhikr-open');
-      measure();
       box.setAttribute('aria-hidden', 'false');
       if (idx < 0) step();
       startRotate();
       try { sessionStorage.removeItem('ms.dhikrDismissed'); } catch (err) {}
-    }
-    function measure() {
-      /* ارتفاع الشريط يحدد المساحة المحجوزة أسفل الصفحة */
-      var h = box.offsetHeight;
-      if (h) document.documentElement.style.setProperty('--dhikr-h', h + 'px');
     }
     function hide() {
       shown = false;
@@ -99,7 +102,6 @@
     if (close) close.addEventListener('click', hide);
     var nextBtn = box.querySelector('.dhikr-next');
     if (nextBtn) nextBtn.addEventListener('click', step);
-    window.addEventListener('resize', function () { if (shown) measure(); });
     box.addEventListener('mouseenter', stopRotate);
     box.addEventListener('mouseleave', function () { if (shown) startRotate(); });
     box.addEventListener('focusin', stopRotate);

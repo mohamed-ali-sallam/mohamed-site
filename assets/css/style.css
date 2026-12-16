@@ -365,7 +365,6 @@ li{margin-bottom:.4em}
    ========================================================= */
 .to-top{position:fixed;bottom:18px;inset-inline-end:16px;z-index:85;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--green-800);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -14px rgba(8,36,27,.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
 .to-top.is-on{opacity:1;visibility:visible;transform:none}
-body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .toast{position:fixed;inset-inline:0;bottom:76px;z-index:110;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
 .toast.is-on{opacity:1;transform:none}
 .toast span{background:var(--green-950);color:#F4EAD2;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 14px 30px -16px rgba(8,36,27,.8)}
@@ -759,17 +758,15 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
 
 /* الذكر كشريط صغير في الآخر، مش نافذة */
-.dhikr.is-strip{top:auto;bottom:0;left:0;right:0;transform:none;justify-content:center;padding:0}
-.dhikr.is-strip.is-open{transform:none}
-.dhikr.is-strip .dhikr-card{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:none;padding:9px 14px;border-radius:0;border:0;border-top:1px solid var(--line-2);box-shadow:0 -10px 26px -22px rgba(8,36,27,.5);transform:none}
+.dhikr-slot{display:flex;justify-content:flex-start;padding-block:12px 0}
+.dhikr.is-strip{position:static;inset:auto;display:none;justify-content:flex-start;padding:0;margin:0;transform:none;width:auto;max-width:100%}
+.dhikr.is-strip.is-open{display:flex;transform:none;opacity:1;visibility:visible}
+.dhikr.is-strip .dhikr-card{display:flex;align-items:center;gap:9px;width:auto;max-width:min(340px,100%);padding:7px 9px 7px 12px;border-radius:999px;box-shadow:var(--shadow-sm);transform:none}
 .dhikr.is-strip .dhikr-card::before{display:none}
 .dhikr.is-strip .dhikr-label,.dhikr.is-strip .dhikr-actions{display:none}
-.dhikr.is-strip .dhikr-text{font-size:13.5px;line-height:1.55;text-align:center;margin:0 auto;max-width:62ch;flex:1 1 auto;min-width:0}
-.dhikr.is-strip .dhikr-close{position:static;flex:0 0 auto;width:26px;height:26px;order:2;border:0;background:transparent}
-body.dhikr-open{padding-bottom:var(--dhikr-h,46px)}
-body.dhikr-open .to-top{bottom:calc(var(--dhikr-h,46px) + 14px)}
-body.dhikr-open .toast{bottom:calc(var(--dhikr-h,46px) + 26px)}
-@media (max-width:560px){.dhikr.is-strip .dhikr-text{font-size:12.5px}.dhikr.is-strip .dhikr-card{padding:8px 12px}}
+.dhikr.is-strip .dhikr-text{font-size:13px;line-height:1.7;text-align:start;margin:0;max-width:none;min-width:0}
+.dhikr.is-strip .dhikr-close{position:static;flex:0 0 auto;width:22px;height:22px;order:2;border:0;background:transparent}
+@media (max-width:560px){.dhikr-slot{padding-block:8px 0}.dhikr.is-strip .dhikr-text{font-size:12.5px}.dhikr.is-strip .dhikr-card{max-width:min(300px,100%);padding:6px 8px 6px 10px}}
 
 /* حالة فاضية داخل أقسام المادة */
 .empty-note{margin:0;padding:16px 18px;border:1px dashed var(--line-2);border-radius:14px;background:var(--paper-2);color:var(--ink-soft);font-size:14px;line-height:1.95}
