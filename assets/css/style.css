@@ -126,7 +126,7 @@ li{margin-bottom:.4em}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--sage-soft);color:var(--green-700);border:1px solid transparent}
 .chip-lab{background:var(--clay-soft);color:var(--clay-ink)}
 .chip-line{background:transparent;border-color:var(--line);color:var(--ink-faint)}
-.subject-card .go{position:absolute;bottom:16px;inset-inline-end:16px;color:var(--line-2);transition:color .2s ease,transform .2s ease}
+.subject-card .go{display:none}
 .subject-card:hover .go{color:var(--green-700);transform:translateX(-2px)}
 
 /* ============ بطاقة خاصة (سكاشن) ============ */
@@ -245,7 +245,7 @@ li{margin-bottom:.4em}
   .site-nav a{padding:8px 14px;border-radius:999px;font-size:13.5px}
   .hero{padding-block:56px 18px}
   .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
-  .subject-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+  .subject-grid{grid-template-columns:repeat(3,1fr);gap:14px}
   .section{padding-block:44px}
   .band{height:34px;background-size:auto 34px}
 }
@@ -758,9 +758,11 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .lab-tab:hover{border-color:var(--line-2)}
 .lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
 
-/* صورة تعبيرية لكل مادة */
-.subject-art{display:block;margin:0 0 14px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
-.subject-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease}
+/* صورة تعبيرية لكل مادة: بطاقة أفقية، الصورة على الشمال */
+.subject-main{display:flex;align-items:center;gap:14px}
+.subject-body{order:1;flex:1 1 auto;min-width:0}
+.subject-art{order:2;flex:0 0 116px;width:116px;height:116px;margin:0;border:0;border-radius:0;background:transparent;overflow:visible;position:relative}
+.subject-art img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(12,50,38,.08));transition:transform .35s ease}
 .subject-card:hover .subject-art img{transform:scale(1.03)}
 .subject-card.is-accent .subject-art{border-color:rgba(255,255,255,.14)}
 @media (prefers-reduced-motion: reduce){.subject-card:hover .subject-art img{transform:none}}
@@ -771,4 +773,3 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .subject-lab{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--sage-soft);border:1px solid var(--sage);color:var(--green-800);font-size:12px;font-weight:700;transition:background .18s,color .18s,border-color .18s}
 .subject-lab::after{content:"←";font-size:13px;line-height:1}
 .subject-lab:hover{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
-.subject-card.has-lab .go{display:none}
