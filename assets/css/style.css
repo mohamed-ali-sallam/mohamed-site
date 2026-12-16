@@ -758,6 +758,9 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .lab-tab:hover{border-color:var(--line-2)}
 .lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
 
+/* حالة فاضية داخل أقسام المادة */
+.empty-note{margin:0;padding:16px 18px;border:1px dashed var(--line-2);border-radius:14px;background:var(--paper-2);color:var(--ink-soft);font-size:14px;line-height:1.95}
+
 /* صورة تعبيرية لكل مادة: بطاقة أفقية، الصورة على الشمال */
 .subject-main{display:flex;align-items:center;gap:14px}
 .subject-body{order:1;flex:1 1 auto;min-width:0}
