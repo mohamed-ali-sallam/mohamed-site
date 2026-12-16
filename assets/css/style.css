@@ -726,10 +726,13 @@ body.dhikr-open .to-top{opacity:0;visibility:hidden}
 .timer-actions .btn{width:100%}
 .timer-actions [data-timer-start]{grid-column:1 / -1}
 
+
 /* بنك أسئلة السكشن */
 .video-link{margin:8px 0 0!important;font-size:11.5px!important;font-weight:700}
 .video-link a{color:var(--green-700);text-decoration:none;border-bottom:1px solid var(--sage)}
 .qbank{display:grid;gap:9px;margin-top:14px}
+.qbank-head,.qbank-item>summary{text-align:start}
+.qbank-item .qbank-why,.qbank-item .qbank-opts li,.qbank-item .qbank-verdict{text-align:start}
 .qbank-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink);margin:6px 0 2px}
 .qbank-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);overflow:hidden}
 .qbank-item>summary{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;line-height:1.8;color:var(--ink)}
