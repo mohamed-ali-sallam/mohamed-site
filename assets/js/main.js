@@ -65,9 +65,6 @@
   if (box && text) {
     var idx = -1, timer = null, shown = false;
     var ROTATE_MS = 15000;  /* كل ١٥ ثانية ذكر مختلف */
-    var DHIKR_VISIBLE_MS = 5000;   /* مدة الظهور على الشاشة */
-    var DHIKR_GAP_MS = 55000;      /* مدة الاختفاء قبل ما يرجع تاني */
-    var hideTimer = null, cycleTimer = null, cycling = false;
 
     function step() {
       idx = (idx + 1) % DHIKR.length;
@@ -100,28 +97,9 @@
       box.setAttribute('aria-hidden', 'true');
       try { sessionStorage.setItem('ms.dhikrDismissed', '1'); } catch (err) {}
     }
-    function clearCycle() {
-      cycling = false;
-      clearTimeout(hideTimer); hideTimer = null;
-      clearTimeout(cycleTimer); cycleTimer = null;
-    }
-    function cycleShow() {
-      cycling = true;
-      show();
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () {
-        shown = false;
-        stopRotate();
-        box.classList.remove('is-open');
-        document.body.classList.remove('dhikr-open');
-        box.setAttribute('aria-hidden', 'true');
-        clearTimeout(cycleTimer);
-        cycleTimer = setTimeout(cycleShow, DHIKR_GAP_MS);
-      }, DHIKR_VISIBLE_MS);
-    }
 
     var close = box.querySelector('.dhikr-close');
-    if (close) close.addEventListener('click', function () { clearCycle(); hide(); });
+    if (close) close.addEventListener('click', hide);
     var nextBtn = box.querySelector('.dhikr-next');
     if (nextBtn) nextBtn.addEventListener('click', step);
     box.addEventListener('mouseenter', stopRotate);
@@ -129,17 +107,17 @@
     box.addEventListener('focusin', stopRotate);
     box.addEventListener('focusout', function () { if (shown) startRotate(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && shown) { clearCycle(); hide(); }
+      if (e.key === 'Escape' && shown) hide();
     });
 
     var dismissed = false;
     try { dismissed = sessionStorage.getItem('ms.dhikrDismissed') === '1'; } catch (err) {}
-    if (!dismissed) setTimeout(cycleShow, 900);
+    if (!dismissed) setTimeout(show, 900);
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-dhikr-open]'), function (b) {
-      b.addEventListener('click', function () { clearCycle(); show(); });
+      b.addEventListener('click', function () { show(); });
     });
-    window.showDhikr = function () { clearCycle(); show(); };
+    window.showDhikr = function () { show(); };
   }
 
   /* ---------- الظهور عند التمرير ---------- */
