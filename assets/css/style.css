@@ -760,15 +760,15 @@ li{margin-bottom:.4em}
 .lab-tab.is-on{background:var(--green-800);border-color:var(--green-800);color:#F3F8F4}
 
 /* الذكر كشريط صغير في الآخر، مش نافذة */
-.dhikr-slot{display:flex;justify-content:flex-end;padding-block:12px 0}
-.dhikr.is-strip{position:static;inset:auto;display:none;justify-content:flex-start;padding:0;margin:0;transform:none;width:auto;max-width:100%}
+.dhikr-slot{display:flex;justify-content:flex-end;padding-block:0}
+.dhikr.is-strip{position:fixed;inset:auto;top:76px;left:12px;z-index:90;display:none;justify-content:flex-start;padding:0;margin:0;transform:none;width:auto;max-width:100%}
 .dhikr.is-strip.is-open{display:flex;transform:none;opacity:1;visibility:visible}
 .dhikr.is-strip .dhikr-card{display:flex;align-items:center;gap:9px;width:auto;max-width:min(340px,100%);padding:7px 9px 7px 12px;border-radius:999px;box-shadow:var(--shadow-sm);transform:none}
 .dhikr.is-strip .dhikr-card::before{display:none}
 .dhikr.is-strip .dhikr-label,.dhikr.is-strip .dhikr-actions{display:none}
 .dhikr.is-strip .dhikr-text{font-size:13px;line-height:1.7;text-align:start;margin:0;max-width:none;min-width:0}
 .dhikr.is-strip .dhikr-close{position:static;flex:0 0 auto;width:22px;height:22px;order:2;border:0;background:transparent}
-@media (max-width:560px){.dhikr-slot{padding-block:8px 0}.dhikr.is-strip .dhikr-text{font-size:12.5px}.dhikr.is-strip .dhikr-card{max-width:min(300px,100%);padding:6px 8px 6px 10px}}
+@media (max-width:560px){.dhikr-slot{padding-block:0}.dhikr.is-strip .dhikr-text{font-size:12.5px}.dhikr.is-strip .dhikr-card{max-width:min(300px,100%);padding:6px 8px 6px 10px}}
 
 /* حالة فاضية داخل أقسام المادة */
 .empty-note{margin:0;padding:16px 18px;border:1px dashed var(--line-2);border-radius:14px;background:var(--paper-2);color:var(--ink-soft);font-size:14px;line-height:1.95}
