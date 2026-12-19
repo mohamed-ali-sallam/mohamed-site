@@ -229,6 +229,22 @@
 
     function renderQuestion() {
       var q = qs[i];
+      if (q.t === 'open') {
+        root.innerHTML =
+          '<div class="quiz-top">' +
+            '<span class="quiz-progress">سؤال ' + ar(i + 1) + ' من ' + ar(qs.length) + '</span>' +
+            '<div class="quiz-track"><span style="width:' + Math.round((i / qs.length) * 100) + '%"></span></div>' +
+            '<span class="quiz-score">' + ar(score) + ' صح</span>' +
+          '</div>' +
+          '<span class="quiz-type">' + (q.label || 'مقالي') + '</span>' +
+          '<h3 class="quiz-q">' + q.q + '</h3>' +
+          '<button type="button" class="essay-btn quiz-reveal" aria-expanded="false">اعرض الإجابة</button>' +
+          '<div class="essay-a" hidden>' + q.answer + '</div>' +
+          '<div class="quiz-foot"><button type="button" class="btn btn-primary quiz-next">' +
+            (i === qs.length - 1 ? 'شوف نتيجتك' : 'السؤال التالي') + '</button></div>';
+        locked = false;
+        return;
+      }
       choices = q.t === 'tf' ? ['صح', 'غلط'] : q.opts;
       var opts = choices.map(function (o, k) {
         return '<li><button type="button" class="opt" data-i="' + k + '">' +
@@ -280,16 +296,17 @@
     }
 
     function finish() {
-      var pct = Math.round((score / qs.length) * 100);
+      var gradable = qs.filter(function (q) { return q.t !== 'open'; }).length;
+      var pct = gradable ? Math.round((score / gradable) * 100) : 0;
       var best = setBest(slug, score);
       var setName = sets.length > 1 ? '<p class="quiz-setname">' + sets[si].title + '</p>' : '';
       root.innerHTML =
         '<div class="quiz-done">' +
           '<span class="quiz-done-label">نتيجتك</span>' +
           setName +
-          '<p class="quiz-score-big">' + ar(score) + ' <span>من ' + ar(qs.length) + '</span></p>' +
+          '<p class="quiz-score-big">' + ar(score) + ' <span>من ' + ar(gradable) + '</span></p>' +
           '<p class="quiz-msg">' + verdict(pct) + '</p>' +
-          '<p class="quiz-best">' + (best > score ? 'أحسن نتيجة ليك: ' + ar(best) + ' من ' + ar(qs.length) : 'دي أحسن نتيجة ليك لحد دلوقتي.') + '</p>' +
+          '<p class="quiz-best">' + (best > score ? 'أحسن نتيجة ليك: ' + ar(best) + ' من ' + ar(gradable) : 'دي أحسن نتيجة ليك لحد دلوقتي.') + '</p>' +
           '<div class="quiz-actions">' +
             '<button type="button" class="btn btn-primary" data-again>جرّب تاني</button>' +
             '<a class="btn btn-ghost" href="' + ROOT + 'quizzes.html">كل بنوك الأسئلة</a>' +
@@ -329,6 +346,15 @@
     }
 
     root.addEventListener('click', function (e) {
+      var rev = e.target.closest('.quiz-reveal');
+      if (rev && root.contains(rev)) {
+        var ansEl = rev.nextElementSibling;
+        var opening = ansEl.hidden;
+        ansEl.hidden = !opening;
+        rev.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        rev.textContent = opening ? 'اخفي الإجابة' : 'اعرض الإجابة';
+        return;
+      }
       var opt = e.target.closest('.opt');
       if (opt && root.contains(opt)) { answer(+opt.getAttribute('data-i')); return; }
       var nx = e.target.closest('.quiz-next');
