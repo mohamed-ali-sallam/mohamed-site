@@ -256,6 +256,7 @@
           '<div class="quiz-track"><span style="width:' + Math.round((i / qs.length) * 100) + '%"></span></div>' +
           '<span class="quiz-score">' + ar(score) + ' صح</span>' +
         '</div>' +
+        (q.img ? '<figure class="quiz-figure"><img src="' + q.img + '" alt="' + (q.imgAlt || 'صورة السؤال') + '" decoding="async"></figure>' : '') +
         (q.t === 'tf' ? '<span class="quiz-type">صح / غلط</span>' : '') +
         '<h3 class="quiz-q">' + q.q + '</h3>' +
         '<ul class="quiz-opts">' + opts + '</ul>' +
