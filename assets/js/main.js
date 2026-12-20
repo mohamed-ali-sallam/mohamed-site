@@ -180,6 +180,16 @@
     try { localStorage.setItem(bestKey(slug), String(score)); } catch (e) {}
     return score;
   }
+  function stateKey(slug) { return 'quizState:' + slug; }
+  function loadState(slug) {
+    try { var v = localStorage.getItem(stateKey(slug)); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function saveState(slug, o) {
+    try { localStorage.setItem(stateKey(slug), JSON.stringify(o)); } catch (e) {}
+  }
+  function clearState(slug) {
+    try { localStorage.removeItem(stateKey(slug)); } catch (e) {}
+  }
   function verdict(pct) {
     if (pct >= 80) return 'ماشي صح — المادة دي في جيبك.';
     if (pct >= 60) return 'كويس، ومحتاج مراجعة بسيطة على اللي غلطت فيه.';
@@ -223,6 +233,7 @@
     if (!data) { root.innerHTML = '<p class="quiz-empty">الأسئلة هتتضاف هنا قريب.</p>'; return; }
     var sets = setsOf(data);
     var si = 0, qs = [], i = 0, score = 0, locked = false, choices = [];
+    var answers = {}, saved = loadState(slug), restored = false;
     QSTATE[slug] = { sets: sets, idx: 0 };
 
     function setBestShown() { return getBest(slug); }
@@ -241,7 +252,8 @@
           '<button type="button" class="essay-btn quiz-reveal" aria-expanded="false">اعرض الإجابة</button>' +
           '<div class="essay-a" hidden>' + q.answer + '</div>' +
           '<div class="quiz-foot"><button type="button" class="btn btn-primary quiz-next">' +
-            (i === qs.length - 1 ? 'شوف نتيجتك' : 'السؤال التالي') + '</button></div>';
+            (i === qs.length - 1 ? 'شوف نتيجتك' : 'السؤال التالي') + '</button>' +
+            '<button type="button" class="essay-btn quiz-reset">ابدأ من الأول</button></div>';
         locked = false;
         return;
       }
@@ -261,12 +273,12 @@
         '<h3 class="quiz-q">' + q.q + '</h3>' +
         '<ul class="quiz-opts">' + opts + '</ul>' +
         '<div class="quiz-fb" hidden aria-live="polite"></div>' +
-        '<div class="quiz-foot"><button type="button" class="btn btn-primary quiz-next" disabled>السؤال التالي</button></div>';
+        '<div class="quiz-foot"><button type="button" class="btn btn-primary quiz-next" disabled>السؤال التالي</button>' +
+          '<button type="button" class="essay-btn quiz-reset">ابدأ من الأول</button></div>';
       locked = false;
     }
 
-    function answer(k) {
-      if (locked) return;
+    function paint(k) {
       locked = true;
       var q = qs[i];
       var opts = root.querySelectorAll('.opt');
@@ -278,7 +290,6 @@
         else b.classList.add('is-dim');
       });
       var right = k === q.a;
-      if (right) score++;
       var sc = root.querySelector('.quiz-score');
       if (sc) sc.textContent = ar(score) + ' صح';
       var fb = root.querySelector('.quiz-fb');
@@ -296,7 +307,16 @@
       }
     }
 
+    function answer(k) {
+      if (locked) return;
+      answers[i] = k;
+      if (k === qs[i].a) score++;
+      saveState(slug, { si: si, i: i, ans: answers });
+      paint(k);
+    }
+
     function finish() {
+      clearState(slug);
       var gradable = qs.filter(function (q) { return q.t !== 'open'; }).length;
       var pct = gradable ? Math.round((score / gradable) * 100) : 0;
       var best = setBest(slug, score);
@@ -315,13 +335,32 @@
         '</div>';
     }
 
-    function startSet() {
+    function startSet(keep) {
       qs = sets[si].questions || [];
       QSTATE[slug] = { sets: sets, idx: si };
-      i = 0; score = 0;
+      i = 0; score = 0; answers = {};
       renderEssays(slug);
       if (!qs.length) { root.innerHTML = '<p class="quiz-empty">الأسئلة هتتضاف هنا قريب.</p>'; return; }
+      if (keep && saved && saved.si === si) {
+        var a = saved.ans || {};
+        Object.keys(a).forEach(function (k) {
+          var qi = parseInt(k, 10);
+          var q = qs[qi];
+          if (q && q.t !== 'open' && a[k] === q.a) score++;
+          answers[qi] = a[k];
+        });
+        i = Math.min(Math.max(parseInt(saved.i, 10) || 0, 0), qs.length - 1);
+        restored = (i > 0 || Object.keys(answers).length > 0);
+      }
+      saved = null;
       renderQuestion();
+      if (restored) {
+        restored = false;
+        if (answers[i] !== undefined && qs[i].t !== 'open') paint(answers[i]);
+        setTimeout(function () {
+          try { root.scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); } catch (e) {}
+        }, 60);
+      }
     }
 
     if (sets.length > 1) {
@@ -356,18 +395,20 @@
         rev.textContent = opening ? 'اخفي الإجابة' : 'اعرض الإجابة';
         return;
       }
+      var rs = e.target.closest('.quiz-reset');
+      if (rs && root.contains(rs)) { clearState(slug); saved = null; startSet(); return; }
       var opt = e.target.closest('.opt');
       if (opt && root.contains(opt)) { answer(+opt.getAttribute('data-i')); return; }
       var nx = e.target.closest('.quiz-next');
       if (nx) {
         if (i === qs.length - 1) finish();
-        else { i++; renderQuestion(); }
+        else { i++; saveState(slug, { si: si, i: i, ans: answers }); renderQuestion(); }
         return;
       }
       if (e.target.closest('[data-again]')) { startSet(); }
     });
 
-    startSet();
+    startSet(true);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-quiz]'), initQuiz);
