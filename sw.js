@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v51';
+const CACHE = 'mohamed-site-v52';
 const CORE = [
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const CORE = [
   "./labs/chemistry.html",
   "./labs/botany.html",
   "./labs/rural-society.html",
+  "./labs/rural-society-zatona.html",
+  "./assets/media/docs/rural-society/zatona-rural-practical.pdf",
   "./quizzes.html",
   "./cards.html",
   "./mistakes.html",
