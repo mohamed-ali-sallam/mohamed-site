@@ -1728,13 +1728,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "id": "img-12",
    "type": "img",
    "num": 12,
-   "panel": 7,
+   "panel": 12,
    "set": 2,
    "img": "panels/p12.jpg",
    "key": "تمهيدي — ميوزي ثاني",
    "doctor": {
     "text": "تمهيدي - ميوزي ثاني",
-    "where": "ورقة الدكتور — المجموعة الأولى، أعلى اليسار (الشكل الثاني عشر، مش في الـ١١ اللي في ورقتك)",
+    "where": "ورقته — المجموعة الأولى، أعلى اليسار (شكل لم يكن منشورًا على المنصة من قبل)",
     "verdict": "مؤكد"
    },
    "ar": {
@@ -1746,7 +1746,7 @@ window.QUIZ_DATA["genetics-practical"] = {
      "تمهيدي - ميوزي أول"
     ],
     "a": 1,
-    "why": "الطور: الطور التمهيدي — النوع: الانقسام الميوزي الثاني — العدد: غير قابل للتحديد من الصورة (جسمان كروموسوميان ظاهران فقط، والبقية غير واضحة) — الدليل: جسمان معقوفان داكنان داخل خلية وردية باهتة، لم يصطفا على المحور، والإبرة داخلة من اليمين. — بخط الدكتور: «تمهيدي - ميوزي ثاني» فوق اللوحة على ورقة اللوحات. — الحكم: مؤكد بخط الدكتور. اللوحة دي مش من الـ١١ اللي في ورقتك — موجودة على ورقة الدكتور بس، والصورة أضعف من الباقي لأنها مأخوذة من صورة الورقة الكاملة."
+    "why": "الطور: الطور التمهيدي — النوع: الانقسام الميوزي الثاني — العدد: غير قابل للتحديد من الصورة (جسمان كروموسوميان ظاهران فقط، والبقية غير واضحة) — الدليل: جسمان معقوفان داكنان داخل خلية وردية باهتة، لم يصطفا على المحور، والإبرة داخلة من اليمين. — بخط الدكتور: «تمهيدي - ميوزي ثاني» فوق اللوحة على ورقة اللوحات. — الحكم: مؤكد بخط الدكتور. الشكل موجود في ورقته (المجموعة الأولى، أعلى اليسار)، لكنه مش من الأشكال اللي كانت على المنصة قبل كده. جودة الصورة أضعف لأنه مقصوص من صورة الورقة الكاملة."
    },
    "en": {
     "q": "Panel (p12): which phase and division type does the panel show?",
@@ -1757,7 +1757,7 @@ window.QUIZ_DATA["genetics-practical"] = {
      "Prophase — meiosis I"
     ],
     "a": 1,
-    "why": "Phase: prophase — Type: meiosis II — Count: not determinable (only two chromosome bodies are clear) — Evidence: two dark hooked bodies in a pale pink cell, not yet at the equator, needle entering from the right. — The doctor wrote «تمهيدي - ميوزي ثاني» above the panel on his sheet. — Verdict: confirmed by his handwriting. This figure is not among the eleven on his own paper; it appears on the doctor's sheet, and the image is softer than the rest because it is cut from the full-page photo."
+    "why": "Phase: prophase — Type: meiosis II — Count: not determinable (only two chromosome bodies are clear) — Evidence: two dark hooked bodies in a pale pink cell, not yet at the equator, needle entering from the right. — The doctor wrote «تمهيدي - ميوزي ثاني» above the panel on his sheet. — Verdict: confirmed by his handwriting. The figure is on his sheet (top left of the first group), but it was not among the figures previously on the site. The image is less sharp because it was cropped from a photo of the full sheet."
    },
    "section": "panels"
   }
