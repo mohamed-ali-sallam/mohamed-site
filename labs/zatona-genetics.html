@@ -18,73 +18,76 @@
 
 <style>
 
-@page { size: A4; margin: 7mm 8mm; }
-.zatona *{ box-sizing: border-box; }
-.zatona html, .zatona{ margin:0; padding:0; }
-.zatona{
-  font-family: 'Noto Naskh Arabic','Noto Sans Arabic',sans-serif;
-  color:#1c2733; font-size:9pt; line-height:1.36;
-  -webkit-font-smoothing:antialiased;
-}
-.zatona .page{ page-break-after: always; }
-.zatona .page:last-child{ page-break-after: auto; }
-.zatona .hero{
-  background:#16263d; color:#fff; border-radius:9px;
-  padding:6px 13px 7px; margin-bottom:6px;
-  border-bottom:3px solid #c8a24a;
-  display:flex; align-items:flex-end; justify-content:space-between;
-}
-.zatona .hero h1{ font-family:'Noto Kufi Arabic',sans-serif; font-size:18pt; margin:0; }
-.zatona .hero h1{ color:#fff; }
-.zatona .hero{ color:#fff; }
-.zatona .hero .sub{ font-size:9pt; color:#d9c48a; margin-top:3px; }
-.zatona .hero .credit{ font-size:8.4pt; color:#b9c6d6; text-align:left; line-height:1.4; }
-.zatona .how{ background:#f4f1e8; border:1px solid #e2d9c4; border-radius:9px; padding:6px 12px 6px; margin-bottom:6px; }
-.zatona .how h2{ font-family:'Noto Kufi Arabic',sans-serif; font-size:11pt; margin:0 0 5px; color:#7a5c14; }
-.zatona .how ol{ margin:0; padding-inline-start:16px; }
+@page { size: A4; margin: 6mm 7mm; }
+.zatona *{ box-sizing:border-box; }
+.zatona, .zatona{ margin:0; padding:0; background:#fff; }
+.zatona{ font-family:'Noto Naskh Arabic','Noto Sans Arabic','Segoe UI',Tahoma,'Geeza Pro',sans-serif; color:#1c2733;
+      font-size:9.9pt; line-height:1.38; -webkit-font-smoothing:antialiased; }
+.zatona .page{ page-break-after:always; }
+.zatona .page:last-child{ page-break-after:auto; }
+.zatona .ltr{ direction:ltr; unicode-bidi:isolate; font-family:'Noto Sans Arabic',sans-serif; font-size:0.93em; }
+.zatona .hero{ background:#16263d; color:#fff; border-radius:9px; padding:7px 14px 8px; margin-bottom:6px;
+       border-bottom:3.5px solid #c8a24a; display:flex; align-items:flex-end; justify-content:space-between; }
+.zatona .hero h1{ font-family:'Noto Kufi Arabic',sans-serif; font-size:20pt; margin:0; color:#fff; }
+.zatona .hero .sub{ font-size:10pt; color:#d9c48a; margin-top:3px; }
+.zatona .hero .credit{ font-size:9pt; color:#b9c6d6; text-align:left; line-height:1.45; }
+.zatona .how{ background:#f4f1e8; border:1px solid #e2d9c4; border-radius:9px; padding:6px 13px 7px; margin-bottom:6px; }
+.zatona .how h2{ font-family:'Noto Kufi Arabic',sans-serif; font-size:12.4pt; margin:0 0 5px; color:#7a5c14; }
+.zatona .how ol{ margin:0; padding-inline-start:18px; list-style-type:arabic-indic; }
 .zatona .how li{ margin-bottom:1px; }
 .zatona .how b{ color:#16263d; }
 .zatona .sec{ margin-bottom:5px; }
-.zatona .sec > h2{
-  font-family:'Noto Kufi Arabic',sans-serif; font-size:12pt; color:#fff;
-  margin:0 0 4px; padding:2.6px 11px; border-radius:6px;
-  display:flex; justify-content:space-between; align-items:baseline;
-}
-.zatona .sec > h2 .n{ font-size:8.4pt; opacity:.88; font-family:'Noto Naskh Arabic',sans-serif; }
-.zatona .items{ display:flex; flex-direction:column; gap:2.5px; }
-.zatona .it{ padding:1.6px 9px; border-radius:5px; background:#fbfaf7; border-inline-start:3.5px solid #ddd; }
+.zatona .sec > h2{ font-family:'Noto Kufi Arabic',sans-serif; font-size:12.4pt; color:#fff; margin:0 0 4px;
+           padding:3px 12px; border-radius:6px; display:flex; justify-content:space-between; align-items:baseline; }
+.zatona .sec > h2 .n{ font-size:9pt; opacity:.92; font-family:'Noto Naskh Arabic',sans-serif; }
+.zatona .items{ display:flex; flex-direction:column; gap:2.2px; }
+.zatona .it{ padding:2px 10px; border-radius:5px; background:#fbfaf7; border-inline-start:4px solid #ddd; }
 .zatona .it .q{ font-weight:700; color:#16263d; }
 .zatona .it .a{ color:#233; }
-.zatona .it .f{ display:block; font-size:8pt; color:#6b6250; margin-top:1px; }
+.zatona .it .f{ display:block; font-size:8.7pt; color:#6b6250; margin-top:1px; }
 .zatona .it .f b{ color:#8a6a12; font-weight:700; }
-.zatona .c-seed  > h2{ background:#1f5f57; }
-.zatona .c-seed  .it{ border-inline-start-color:#2f8a7d; }
-.zatona .c-root  > h2{ background:#6b4a2a; }
-.zatona .c-root  .it{ border-inline-start-color:#a8763f; }
-.zatona .c-stem  > h2{ background:#3f5a2a; }
-.zatona .c-stem  .it{ border-inline-start-color:#6f9440; }
-.zatona .c-leaf  > h2{ background:#2c5a4a; }
-.zatona .c-leaf  .it{ border-inline-start-color:#4f9a80; }
-.zatona .c-flower> h2{ background:#6a3560; }
-.zatona .c-flower .it{ border-inline-start-color:#a25b96; }
-.zatona .c-fruit > h2{ background:#8a3a2a; }
-.zatona .c-fruit .it{ border-inline-start-color:#c1654c; }
-.zatona .matrix{ display:flex; gap:6px; margin:5px 0 0; }
-.zatona .matrix div{ flex:1; background:#eef4f2; border:1px solid #cfe0da; border-radius:6px; padding:2px 8px; font-size:8.8pt; line-height:1.5; }
-.zatona .matrix span.k{ display:block; font-weight:700; color:#1f5f57; font-size:8.6pt; }
-.zatona .matrix span.v{ color:#1c2733; }
-.zatona .micro{ background:#eef1f4; border:1px solid #d5dde3; border-radius:9px; padding:6px 12px 6px; margin-top:6px; }
-.zatona .micro h2{ font-family:'Noto Kufi Arabic',sans-serif; font-size:10.2pt; margin:0 0 3px; color:#3a4a5c; display:flex; justify-content:space-between; align-items:baseline; }
-.zatona .micro h2 .n{ font-size:8pt; font-family:'Noto Naskh Arabic',sans-serif; color:#7d8b99; font-weight:400; }
-.zatona .micro ul{ margin:0; padding-inline-start:15px; }
-.zatona .micro li{ margin-bottom:1.5px; font-size:8.5pt; line-height:1.35; color:#243140; }
-.zatona .micro b{ color:#16263d; }
-.zatona .test{ background:#16263d; color:#fff; border-radius:9px; padding:7px 13px 8px; margin-top:7px; border-top:3px solid #c8a24a; }
-.zatona .test h2{ font-family:'Noto Kufi Arabic',sans-serif; font-size:11pt; margin:0 0 5px; color:#e6cf95; }
-.zatona .test ul{ margin:0; padding-inline-start:16px; }
-.zatona .test li{ margin-bottom:2px; font-size:9.2pt; }
-.zatona .test b{ color:#e6cf95; }
-.zatona .foot{ margin-top:5px; border-top:1px solid #ddd6c6; padding-top:4px; font-size:8pt; color:#8b8577; display:flex; justify-content:space-between; }
+.zatona .c-essay> h2{ background:#1f5f57; }
+.zatona .c-essay .it{ border-inline-start-color:#2f8a7d; }
+.zatona .c-stat > h2{ background:#6b4a2a; }
+.zatona .c-stat  .it{ border-inline-start-color:#a8763f; }
+.zatona .c-img  > h2{ background:#2c4a6a; }
+.zatona .c-img   .it{ border-inline-start-color:#4b7ba6; }
+.zatona .c-draw > h2{ background:#3f5a2a; }
+.zatona .c-draw  .it{ border-inline-start-color:#6f9440; }
+.zatona .c-quick> h2{ background:#5a3f6a; }
+.zatona .c-quick .it{ border-inline-start-color:#8f6aa2; }
+.zatona .c-trap > h2{ background:#8a3a2a; }
+.zatona .c-trap  .it{ border-inline-start-color:#c1654c; }
+.zatona .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:2.2px 7px; }
+.zatona .qline{ display:flex; align-items:center; gap:8px; background:#f7f3e8; border:1px solid #e4d9bf;
+        border-radius:6px; padding:3px 10px; margin-bottom:3.5px; font-weight:700; color:#5b3d10; }
+.zatona .qline .lab{ white-space:nowrap; }
+.zatona .chips{ display:grid; grid-template-columns:repeat(10,1fr); gap:4px; flex:1; }
+.zatona .chips span{ text-align:center; background:#fff; border:1px solid #e0cfa0; border-radius:4px;
+             padding:0.5px 0; font-weight:700; color:#3b2a10; font-size:10pt; }
+.zatona .chips.gold span{ background:#fff4d8; border-color:#d9b871; }
+.zatona .steps{ display:grid; grid-template-columns:1fr 1fr; gap:3px 7px; }
+.zatona .steps .st{ background:#fbfaf7; border-inline-start:4px solid #a8763f; border-radius:5px; padding:2px 10px; }
+.zatona .steps .st b{ color:#6b4a2a; }
+.zatona .note{ font-size:9pt; color:#6b6250; margin-top:2.5px; }
+.zatona{ font-size:15.5px; line-height:1.6; padding:10px; }
+.zatona .page{ page-break-after:auto; }
+.zatona .hero{ flex-direction:column; align-items:flex-start; gap:6px; padding:10px 12px; }
+.zatona .hero h1{ font-size:24px; }
+.zatona .hero .credit{ text-align:right; align-self:stretch; }
+.zatona .grid2, .zatona .steps{ grid-template-columns:1fr; }
+.zatona .chips{ grid-template-columns:repeat(5,1fr); }
+.zatona .qline{ flex-wrap:wrap; }
+.zatona .sec > h2{ font-size:17px; }
+.zatona .how h2{ font-size:16px; }
+.zatona .it .f{ font-size:13.5px; }
+.zatona .map{ display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; background:#eef1f4;
+      border:1px solid #d5dde3; border-radius:8px; padding:5px 10px; margin-top:5px; }
+.zatona .map .t{ font-family:'Noto Kufi Arabic',sans-serif; font-size:10pt; color:#2c4a6a; margin-inline-end:4px; }
+.zatona .map span.st{ background:#fff; border:1px solid #cfd8e0; border-radius:20px; padding:0.5px 9px; font-weight:700; color:#1f3d5c; }
+.zatona .map span.ar{ color:#8b9aa8; font-weight:700; }
+.zatona .foot{ margin-top:6px; border-top:1px solid #ddd6c6; padding-top:5px; font-size:8.4pt; color:#8b8577;
+       display:flex; justify-content:space-between; gap:14px; }
 </style>
 </head>
 <body>
@@ -111,7 +114,7 @@
     <h1>زتونة الوراثة العملي</h1>
     <p class="lede">ورقتين قبل الامتحان: أسئلة المقال السبعة، وسؤال الحساب، والصور وأسماء الأدوار، والفروق اللي بتتغلط — من سكشناتك وورقة العملي.</p>
     <p class="video-link"><a class="btn btn-primary" href="../assets/media/labs/zatona-genetics.pdf" target="_blank" rel="noopener">افتح نسخة الطباعة (PDF)</a>
-      <a class="btn btn-ghost" href="genetics.html">ارجع للسكشن العملي</a></p>
+      <a class="btn btn-ghost" href="genetics.html">ارجع للسيكشن العملي</a></p>
   </div>
 </section>
 <section class="section">
