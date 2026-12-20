@@ -1324,32 +1324,32 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 1,
    "set": 1,
    "img": "panels/p01.jpg",
-   "key": "نهائي — ميوزي أول",
+   "key": "الضام — ميوزي أول",
    "ar": {
     "q": "لوحة (p01): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "النهائي - ميوزي أول",
-     "استوائي - ميوزي أول",
-     "انفصالي - ميوزي أول",
+     "الضام — ميوزي أول",
+     "استوائي — ميوزي أول",
+     "انفصالي — ميوزي أول",
      "استوائي ميتوزي"
     ],
     "a": 0,
-    "why": "الطور: الطور النهائي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: نواتان (لا يمكن عد الكروموسومات — الكروماتين غير مكثف) — الدليل: خلية مستديرة خضراء بحدود واضحة، نواة بنوية داكنة وخيوط كروماتين رفيعة. الشكل يوافق نواة تتكون من جديد بعد الانقسام. — بخط الدكتور: «النهائي - ميوزي أول». مؤكد — بخط الدكتور نفسه. تعارض مع المفتاح المطبوع: كان مكتوبًا «الطور البيني (Interphase) — لا انقسام ظاهر». الصورة وحدها تحتمل البيني، لكن خط الدكتور هو المرجع."
+    "why": "بخط الدكتور: «الضام - ميوزي أول». الكلمة الأولى «الضام» ليست من أسماء الأطوار الأربعة المتعارف عليها، فننقلها كما كتبها ولا نستبدلها باسم طور آخر. — الشكل: خلية مستديرة خضراء بحدود واضحة، نواة داكنة وخيوط كروماتين رفيعة، والكروموسومات غير مميزة فلا يمكن عدها. — الطور من الصورة وحدها لا يُحدَّد بثقة؛ الحكم هنا من خط الدكتور. — الحكم: مؤكد من جهة النقل (الكلمة مقروءة بوضوح)، ومعناها الاصطلاحي غير محدد."
    },
    "en": {
     "q": "Panel (p01): which phase and division type does the panel show?",
     "opts": [
-     "Telophase — meiosis I",
+     "«الضام» (his wording; not a standard phase name) — meiosis I",
      "Metaphase — meiosis I",
      "Anaphase — meiosis I",
      "Metaphase — mitosis"
     ],
     "a": 0,
-    "why": "Phase: Telophase — meiosis I — Type: meiosis I — Count: two nuclei; chromosomes not countable (chromatin decondensing) — Evidence: Round green cell with a clear boundary, a nucleus with a dark nucleolus and fine chromatin threads — a nucleus reforming after division. — Confirmed by the doctor's own handwriting. Conflicts with the printed key, which said Interphase; the image alone also allows interphase, but his writing governs."
+    "why": "The doctor's line: «الضام - ميوزي أول». The first word is not one of the four standard phase names, so it is given as written rather than replaced with another phase name. — What the panel shows: a round green cell with a clear boundary, a dark nucleus and fine chromatin threads; chromosomes are not distinct, so they cannot be counted. — The phase cannot be settled from the image alone; the answer here comes from his writing. — Certain as a transcription (the word is clearly legible); its precise technical meaning is not established."
    },
    "section": "panels",
    "doctor": {
-    "text": "النهائي - ميوزي أول",
+    "text": "الضام - ميوزي أول",
     "where": "ورقة الدكتور — المجموعة الأولى، اللوحة السفلى (الخلية الخضراء)",
     "verdict": "مؤكد"
    }
