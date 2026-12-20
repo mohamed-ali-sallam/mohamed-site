@@ -238,6 +238,24 @@
 
     function setBestShown() { return getBest(slug); }
 
+    function maybeEgg() {
+      var src = root.getAttribute('data-egg');
+      if (!src) return;
+      var at = parseInt(root.getAttribute('data-egg-at') || '2', 10);
+      if (i !== at) return;
+      var key = 'eggSeen:' + slug;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+      var card = document.createElement('div');
+      card.className = 'quiz-egg';
+      card.setAttribute('role', 'note');
+      card.style.cssText = 'position:relative;margin:0 0 1rem;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#0f1412';
+      card.innerHTML = '<img src="' + src + '" alt="بالغلط" style="display:block;width:100%;height:auto;max-height:230px;object-fit:cover;object-position:center top">' +
+        '<span style="position:absolute;top:.55rem;right:.55rem;background:#ffd166;color:#111;font-weight:700;font-size:.8rem;padding:.15rem .55rem;border-radius:999px">بالغلط</span>' +
+        '<button type="button" class="egg-close" aria-label="اقفل" style="position:absolute;top:.45rem;left:.45rem;width:1.9rem;height:1.9rem;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:.95rem;line-height:1;cursor:pointer">\u2715</button>';
+      card.addEventListener('click', function (ev) { ev.stopPropagation(); card.remove(); });
+      root.insertBefore(card, root.firstChild);
+    }
+
     function renderQuestion() {
       var q = qs[i];
       if (q.t === 'open') {
@@ -255,6 +273,7 @@
             (i === qs.length - 1 ? 'شوف نتيجتك' : 'السؤال التالي') + '</button>' +
             '<button type="button" class="essay-btn quiz-reset">ابدأ من الأول</button></div>';
         locked = false;
+        maybeEgg();
         return;
       }
       choices = q.t === 'tf' ? ['صح', 'غلط'] : q.opts;
@@ -276,6 +295,7 @@
         '<div class="quiz-foot"><button type="button" class="btn btn-primary quiz-next" disabled>السؤال التالي</button>' +
           '<button type="button" class="essay-btn quiz-reset">ابدأ من الأول</button></div>';
       locked = false;
+      maybeEgg();
     }
 
     function paint(k) {
