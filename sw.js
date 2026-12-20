@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v69';
+const CACHE = 'mohamed-site-v70';
 const CORE = [
   "./",
   "./index.html",
