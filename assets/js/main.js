@@ -311,7 +311,7 @@
       if (locked) return;
       answers[i] = k;
       if (k === qs[i].a) score++;
-      saveState(slug, { si: si, i: i, ans: answers });
+      saveState(slug, { si: si, i: i, n: qs.length, ans: answers });
       paint(k);
     }
 
@@ -341,7 +341,7 @@
       i = 0; score = 0; answers = {};
       renderEssays(slug);
       if (!qs.length) { root.innerHTML = '<p class="quiz-empty">الأسئلة هتتضاف هنا قريب.</p>'; return; }
-      if (keep && saved && saved.si === si) {
+      if (keep && saved && saved.si === si && saved.n === qs.length) {
         var a = saved.ans || {};
         Object.keys(a).forEach(function (k) {
           var qi = parseInt(k, 10);
@@ -405,7 +405,7 @@
       var nx = e.target.closest('.quiz-next');
       if (nx) {
         if (i === qs.length - 1) finish();
-        else { i++; saveState(slug, { si: si, i: i, ans: answers }); renderQuestion(); }
+        else { i++; saveState(slug, { si: si, i: i, n: qs.length, ans: answers }); renderQuestion(); }
         return;
       }
       if (e.target.closest('[data-again]')) { startSet(); }
