@@ -6,8 +6,8 @@ window.QUIZ_DATA["genetics-practical"] = {
   "paper_en": "Genetics Practical Exam",
   "title_ar": "بنك أسئلة الوراثة العملية",
   "title_en": "Genetics Practical Question Bank",
-  "note_ar": "مرقّم كما في الورقة — كل سؤال بالعربي والإنجليزي.",
-  "note_en": "Numbered exactly as in the paper; every item is an Arabic/English pair.",
+  "note_ar": "مرقّم كما في ملفات الصور p01–p11؛ إجابات اللوحات مأخوذة من خط الدكتور على ورقة اللوحات (وهو أعلى من المفتاح المطبوع).",
+  "note_en": "Panel answers follow the doctor's own handwriting on the panel sheet, which outranks the printed key.",
   "counts": {
    "tf": 26,
    "mcq": 26,
@@ -1324,30 +1324,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 1,
    "set": 1,
    "img": "panels/p01.jpg",
-   "key": "Telophase (mitosis)",
+   "key": "Telophase — meiosis I (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (1) — المجموعة الأولى: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p01): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
+     "الطور البيني (Interphase)",
      "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور النهائي — الانقسام الميوزي الأول (Telophase I)",
+     "الطور الانفصالي — الانقسام الميوزي الأول (Anaphase I)"
     ],
     "a": 2,
-    "why": "الطور: الطور النهائي — النوع: انقسام ميتوزي — العدد: لا يمكن العد (الكروماتين بدأ يفك) — الدليل: خلية مستديرة بحدود واضحة، نواة بغلاف ظاهر، نوية داكنة واحدة، وخيوط كروماتين رفيعة متشابكة. — الحكم: مؤكد حسب مفتاح الدكتور؛ الصورة وحدها تحتمل الطور البيني لأن نواة النهائي المتأخر شكلها زي البيني بالظبط."
+    "why": "الطور: الطور النهائي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: نواتان (لا يمكن عد الكروموسومات — الكروماتين غير مكثف) — الدليل: خلية مستديرة خضراء بحدود واضحة، نواة بنوية داكنة وخيوط كروماتين رفيعة. الشكل يوافق نواة تتكون من جديد بعد الانقسام. — بخط الدكتور: «النهائي - ميوزي أول». مؤكد — بخط الدكتور نفسه. تعارض مع المفتاح المطبوع: كان مكتوبًا «الطور البيني (Interphase) — لا انقسام ظاهر». الصورة وحدها تحتمل البيني، لكن خط الدكتور هو المرجع."
    },
    "en": {
-    "q": "Panel (1) — set one: which phase and division type is shown?",
+    "q": "Panel (p01): which phase and division type does the panel show?",
     "opts": [
+     "Interphase",
      "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Telophase — meiosis I",
+     "Anaphase — meiosis I"
     ],
     "a": 2,
-    "why": "Telophase (late) — mitosis. Count: cannot be counted, the chromatin is decondensing. Evidence: a round cell with a clear nucleus, a dark nucleolus and fine chromatin threads. Verdict: confirmed by the doctor key; the image alone also allows interphase, because a reforming nucleus in late telophase looks the same."
+    "why": "Phase: Telophase — meiosis I — Type: meiosis I — Count: two nuclei; chromosomes not countable (chromatin decondensing) — Evidence: Round green cell with a clear boundary, a nucleus with a dark nucleolus and fine chromatin threads — a nucleus reforming after division. — Confirmed by the doctor's own handwriting. Conflicts with the printed key, which said Interphase; the image alone also allows interphase, but his writing governs."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "النهائي - ميوزي أول",
+    "where": "ورقة الدكتور — المجموعة الأولى، اللوحة السفلى (الخلية الخضراء)",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-02",
@@ -1356,30 +1361,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 2,
    "set": 1,
    "img": "panels/p02.jpg",
-   "key": "Telophase (mitosis)",
+   "key": "Prophase — meiosis II (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (2) — المجموعة الأولى: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p02): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
+     "الطور التمهيدي — الانقسام الميتوزي (Prophase, mitosis)",
      "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور البيني (Interphase)",
+     "الطور التمهيدي — الانقسام الميوزي الثاني (Prophase II)"
     ],
-    "a": 2,
-    "why": "الطور: الطور النهائي — عرض قطبي — النوع: انقسام ميتوزي — العدد: نحو ١٠ أجسام كروموسومية ظاهرة — الدليل: حلقة من كروموسومات قصيرة سميكة حوالين فراغ مركزي؛ مجموعتا القطبين متطابقتان فوق بعض فبيبانوا حلقة واحدة، وده مش اصطفاف على المحور الوسطي. — الحكم: محتمل من الصورة (شكلها زي الطور التمهيدي) ومؤكد من المفتاح."
+    "a": 3,
+    "why": "الطور: الطور التمهيدي — الانقسام الميوزي الثاني — النوع: ميوزي ثاني (Meiosis II) — العدد: غير قابل للتحديد من الصورة (أجسام كروموسومية صغيرة ومبعثرة) — الدليل: كروموسومات قصيرة سميكة مبعثرة داخل الخلية، لم تصطف بعد على المحور الوسطي. — بخط الدكتور: «تمهيدي - ميوزي ثاني». مؤكد — بخط الدكتور. تعارض جزئي مع المفتاح المطبوع: «الطور التمهيدي — انقسام ميتوزي» (الطور واحد، نوع الانقسام مختلف)."
    },
    "en": {
-    "q": "Panel (2) — set one: which phase and division type is shown?",
+    "q": "Panel (p02): which phase and division type does the panel show?",
     "opts": [
+     "Prophase — mitosis",
      "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Interphase",
+     "Prophase — meiosis II"
     ],
-    "a": 2,
-    "why": "Telophase (polar view) — mitosis. Count: about 10 bodies visible. Evidence: a ring of short thick chromosomes around a central space; the two pole groups lie on top of each other so they read as one ring, not a metaphase plate. Verdict: plausible from the image (it looks like prophase), confirmed by the key."
+    "a": 3,
+    "why": "Phase: Prophase — meiosis II — Type: meiosis II — Count: not determinable from the image (small scattered chromosome bodies) — Evidence: Short thick chromosomes scattered inside the cell, not yet lined up at the equator. — Confirmed by the doctor's handwriting. Partly conflicts with the printed key (Prophase — mitosis): same phase, different division type."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "تمهيدي - ميوزي ثاني",
+    "where": "ورقة الدكتور — المجموعة الأولى، أعلى اليسار",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-03",
@@ -1388,30 +1398,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 3,
    "set": 1,
    "img": "panels/p03.jpg",
-   "key": "Metaphase (mitosis)",
+   "key": "Metaphase — mitosis (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (3) — المجموعة الأولى: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p03): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
+     "الطور الاستوائي — الانقسام الميوزي الأول (Metaphase I)",
      "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
      "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)"
     ],
-    "a": 0,
-    "why": "الطور: الطور الاستوائي — عرض قطبي — النوع: انقسام ميتوزي — العدد: نحو ١٠ كروموسومات متجمعة في المركز — الدليل: الكروموسومات متجمعة في منتصف الخلية على المحور الوسطي بشكل شعاعي. — الحكم: مؤكد."
+    "a": 1,
+    "why": "الطور: الطور الاستوائي — الانقسام الميتوزي — النوع: ميتوزي (Mitosis) — العدد: نحو ١٠ كروموسومات متجمعة في المركز (العدد غير مؤكد من جودة الصورة) — الدليل: الكروموسومات متجمعة في منتصف الخلية بشكل شعاعي = عرض قطبي للوحة الاستوائية. — بخط الدكتور: «استوائي ميتوزي». مؤكد — بخط الدكتور، ويتفق مع المفتاح المطبوع. لا تعارض."
    },
    "en": {
-    "q": "Panel (3) — set one: which phase and division type is shown?",
+    "q": "Panel (p03): which phase and division type does the panel show?",
     "opts": [
+     "Metaphase — meiosis I",
      "Metaphase — mitosis",
-     "Anaphase — mitosis",
      "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Anaphase"
     ],
-    "a": 0,
-    "why": "Metaphase (polar view) — mitosis. Count: about 10. Evidence: chromosomes gathered at the cell centre on the plate in a starburst arrangement. Verdict: confirmed."
+    "a": 1,
+    "why": "Phase: Metaphase — mitosis — Type: mitosis — Count: about 10 chromosomes gathered at the centre (count not reliable from the image) — Evidence: Chromosomes gathered radially at the cell centre — a polar view of the metaphase plate. — Confirmed by the doctor's handwriting and agrees with the printed key. No conflict."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "استوائي ميتوزي",
+    "where": "ورقة الدكتور — المجموعة الأولى، أعلى اليمين",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-04",
@@ -1420,30 +1435,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 4,
    "set": 1,
    "img": "panels/p04.jpg",
-   "key": "Anaphase (mitosis)",
+   "key": "Anaphase — meiosis I (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (4) — المجموعة الأولى: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p04): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور النهائي — الانقسام الميوزي الأول (Telophase I)",
+     "الطور الاستوائي — الانقسام الميوزي الأول (Metaphase I)",
+     "الطور الانفصالي — الانقسام الميوزي الأول (Anaphase I)",
+     "الطور الانفصالي — الانقسام الميتوزي (Anaphase, mitosis)"
     ],
-    "a": 1,
-    "why": "الطور: الطور الانفصالي — النوع: انقسام ميتوزي — العدد: مجموعتان، ٤–٥ كروموسومات ظاهرة لكل قطب — الدليل: مجموعتان من الكروماتيدات هاجرتا إلى القطبين، وكل كروموسوم على شكل V، ومحور المغزل باين. — الحكم: مؤكد."
+    "a": 2,
+    "why": "الطور: الطور الانفصالي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: مجموعتان متقابلتان (نحو ٥ كروماتيدات في كل قطب — غير مؤكد) — الدليل: مجموعتان من الكروماتيدات على شكل V هاجرتا إلى القطبين، وكل مجموعة منفصلة عن الأخرى. — بخط الدكتور: «انفصالي - ميوزي أول». مؤكد — بخط الدكتور. تعارض جزئي مع المفتاح المطبوع: «الطور الانفصالي — انقسام ميتوزي» (الطور واحد، نوع الانقسام مختلف)."
    },
    "en": {
-    "q": "Panel (4) — set one: which phase and division type is shown?",
+    "q": "Panel (p04): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Telophase — meiosis I",
+     "Metaphase — meiosis I",
+     "Anaphase — meiosis I",
+     "Anaphase — mitosis"
     ],
-    "a": 1,
-    "why": "Anaphase — mitosis. Count: two groups, 4-5 visible per pole. Evidence: two chromatid groups moving to the poles, each chromosome V-shaped, spindle axis visible. Verdict: confirmed."
+    "a": 2,
+    "why": "Phase: Anaphase — meiosis I — Type: meiosis I — Count: two opposing groups (about five chromatids per pole — not certain) — Evidence: Two V-shaped groups of chromatids migrating to the poles, clearly separated. — Confirmed by the doctor's handwriting. Partly conflicts with the printed key (Anaphase — mitosis): same phase, different division type."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "انفصالي - ميوزي أول",
+    "where": "الصورة الثالثة — لوحة مكبرة (لقطة قريبة)",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-05",
@@ -1452,30 +1472,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 5,
    "set": 1,
    "img": "panels/p05.jpg",
-   "key": "Telophase (mitosis)",
+   "key": "Telophase — mitosis (printed key only; NOT covered by handwriting)",
    "ar": {
-    "q": "لوحة (5) — المجموعة الأولى: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p05): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
      "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
      "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور النهائي — الانقسام الميوزي الأول (Telophase I)",
+     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)"
     ],
-    "a": 2,
-    "why": "الطور: الطور النهائي — النوع: انقسام ميتوزي — العدد: مجموعتان، كل واحدة نواة جديدة — الدليل: كتلتان داكنتان (نواتان) على قطبي خلية مستطيلة، والخلية بدأت تنقسم في المنتصف. — الحكم: مؤكد."
+    "a": 1,
+    "why": "الطور: الطور النهائي — الانقسام الميتوزي (من المفتاح المطبوع، لا خطّ يد) — النوع: ميتوزي (Mitosis) — بحسب المفتاح المطبوع — العدد: كتلتان (نواتان) على القطبين — الدليل: خلية مستطيلة بكتلتين داكنتين على القطبين، والخلية بدأت تنقسم في الوسط. — لا يوجد خط بخط الدكتور على هذه اللوحة. محتمل — هذه اللوحة غير مغطاة بخط الدكتور (لا يوجد جواب له بجوارها في الصور الثلاث). أبقينا جواب المفتاح المطبوع: الطور النهائي — ميتوزي. راجعها لو الدكتور قالها في المحاضرة."
    },
    "en": {
-    "q": "Panel (5) — set one: which phase and division type is shown?",
+    "q": "Panel (p05): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
+     "Anaphase",
      "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Telophase — meiosis I",
+     "Metaphase — mitosis"
     ],
-    "a": 2,
-    "why": "Telophase — mitosis. Count: two groups, one new nucleus each. Evidence: two dark masses at the poles of an elongated cell, cleavage starting. Verdict: confirmed."
+    "a": 1,
+    "why": "Phase: Telophase — mitosis (printed key; no handwriting) — Type: mitosis, per the printed key — Count: two dark masses (two nuclei) at the poles — Evidence: An elongated cell with two dark masses at the poles, the cell starting to divide in the middle. — Tentative: this panel is not covered by the doctor's handwriting. The printed key's answer is kept (Telophase — mitosis); confirm it if he said otherwise in class."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": null,
+    "where": "لا يوجد — اللوحة الوحيدة التي لم يكتب عليها الدكتور",
+    "verdict": "غير مغطى"
+   }
   },
   {
    "id": "img-06",
@@ -1484,30 +1509,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 1,
    "set": 2,
    "img": "panels/p06.jpg",
-   "key": "Diakinesis (meiosis I)",
+   "key": "Anaphase — meiosis I (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (1) — المجموعة الثانية: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p06): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
      "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)",
+     "الطور الانفصالي — الانقسام الميوزي الأول (Anaphase I)",
+     "الطور الاستوائي — الانقسام الميوزي الثاني (Metaphase II)"
     ],
-    "a": 3,
-    "why": "الطور: الدور التشتتي — النوع: انقسام ميوزي أول — العدد: مجموعتان صغيرتان، نحو ٤ أجسام في كل واحدة — الدليل: خلية مستديرة وإبرة المؤشر واقفة عليها، كتلتان داكنتان متوازيتان في وسط الخلية، بلا محور استواء ولا مغزل: الزوج المتحد (بيفالنت) مش كروموسومان منفصلان. — الحكم: محتمل من الصورة ومؤكد من المفتاح."
+    "a": 2,
+    "why": "الطور: الطور الانفصالي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: كروموسومان (زوج متماثل) ابتعدا عن بعضهما — الدليل: كروموسومان سميكان متوازيان في منتصف الخلية بينهما مسافة، والإبرة داخلة من اليسار. — بخط الدكتور: «انفصالي - ميوزي أول». مؤكد — بخط الدكتور. تعارض مع المفتاح المطبوع: كان مكتوبًا «الطور الاستوائي — ميتوزي أو استوائي ثانٍ ميوزي». الدكتور يقول انفصالي ميوزي أول."
    },
    "en": {
-    "q": "Panel (1) — set two: which phase and division type is shown?",
+    "q": "Panel (p06): which phase and division type does the panel show?",
     "opts": [
      "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Diakinesis — meiosis I",
+     "Anaphase — meiosis I",
+     "Metaphase — meiosis II"
     ],
-    "a": 3,
-    "why": "Diakinesis — meiosis I. Count: two small groups, about 4 bodies each. Evidence: a round cell with the pointer on it and two dark bodies lying side by side in the middle, no plate and no spindle: a paired bivalent, not two separate chromosomes. Verdict: plausible from the image, confirmed by the key."
+    "a": 2,
+    "why": "Phase: Anaphase — meiosis I — Type: meiosis I — Count: two chromosomes (one homologous pair) moving apart — Evidence: Two thick parallel chromosomes in the middle of the cell with a gap between them; the needle enters from the left. — Confirmed by the doctor's handwriting. Conflicts with the printed key (Metaphase — mitosis or metaphase II): he says anaphase I."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "انفصالي - ميوزي أول",
+    "where": "ورقة الدكتور — المجموعة الأولى، وسط اليسار",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-07",
@@ -1516,30 +1546,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 2,
    "set": 2,
    "img": "panels/p07.jpg",
-   "key": "Diakinesis (meiosis I)",
+   "key": "Metaphase — meiosis I (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (2) — المجموعة الثانية: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p07): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور التمهيدي — الانقسام الميوزي الثاني (Prophase II)",
+     "الطور التمهيدي — الانقسام الميتوزي (Prophase, mitosis)",
+     "الطور الانفصالي — الانقسام الميوزي الأول (Anaphase I)",
+     "الطور الاستوائي — الانقسام الميوزي الأول (Metaphase I)"
     ],
     "a": 3,
-    "why": "الطور: الدور التشتتي — النوع: انقسام ميوزي أول — العدد: جسم داكن واحد ظاهر، والعدد غير قابل للتحديد — الدليل: خلية شبه فارغة بجسم معقوف داكن في المركز، والباقي باهت. — الحكم: الصورة وحدها لا تحدد الطور، والحكم جاي من مفتاح الدكتور بس."
+    "why": "الطور: الطور الاستوائي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: جسم واحد (زوج متماثل / بيفالنت) — لا يُعد أكثر من ذلك — الدليل: كتلة داكنة واحدة معقوفة في مركز الخلية = الزوج المتماثل واقف على المحور الوسطي، والإبرة من اليمين. — بخط الدكتور: «استوائي - ميوزي أول». مؤكد — بخط الدكتور. تعارض مع المفتاح المطبوع: كان مكتوبًا «الطور التمهيدي — ميتوزي»."
    },
    "en": {
-    "q": "Panel (2) — set two: which phase and division type is shown?",
+    "q": "Panel (p07): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Prophase — meiosis II",
+     "Prophase — mitosis",
+     "Anaphase — meiosis I",
+     "Metaphase — meiosis I"
     ],
     "a": 3,
-    "why": "Diakinesis — meiosis I. Count: one dark body visible, not countable. Evidence: a nearly empty cell with a single dark curved body at the centre. Verdict: the image alone cannot settle the stage; the verdict comes from the doctor key only."
+    "why": "Phase: Metaphase — meiosis I — Type: meiosis I — Count: a single body (one homologous pair / bivalent) — Evidence: One dark hooked mass at the cell centre — the homologous pair sitting on the equator; the needle is at the right. — Confirmed by the doctor's handwriting. Conflicts with the printed key, which said Prophase — mitosis."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "استوائي - ميوزي أول",
+    "where": "ورقة الدكتور — المجموعة الأولى، وسط اليمين",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-08",
@@ -1548,30 +1583,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 3,
    "set": 2,
    "img": "panels/p08.jpg",
-   "key": "Diakinesis (meiosis I)",
+   "key": "Salivary-gland (polytene) chromosomes — endomitosis (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (3) — المجموعة الثانية: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p08): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)",
+     "كروموسومات الغدد اللعابية (دروسوفيلا) — انقسام داخلي (Endomitosis)",
+     "الطور التمهيدي — الانقسام الميتوزي (Prophase, mitosis)",
+     "الطور البيني — لا انقسام ظاهر (Interphase)"
     ],
-    "a": 3,
-    "why": "الطور: الدور التشتتي — النوع: انقسام ميوزي أول — العدد: غير قابل للتحديد، مفيش كروموسومات ظاهرة — الدليل: مجال شاحب شبه فارغ بحدود خلايا باهتة وبلا كروموسومات مكثفة. — الحكم: غير قابل للتحديد من الصورة؛ الحقل شبه فاضي وأي إجابة عليه جاية من المفتاح مش من الصورة."
+    "a": 1,
+    "why": "الطور: كروموسومات الغدد اللعابية في الدروسوفيلا — انقسام داخلي — النوع: انقسام داخلي (Endomitosis) — تضاعف الكروموسومات بدون انقسام الخلية — العدد: غير قابل للعد (كروموسومات عملاقة متضاعفة) — الدليل: مجال شاحب شبه فارغ بلا حدود خلية واضحة = مستحضر كروموسومات الغدد اللعابية، لا خلية انقسام عادية. — بخط الدكتور: «كروموسومات الغدد اللعابية حشرة الدروسوفيلا - ميوزي داخلية». مؤكد — بخط الدكتور. تعارض مع المفتاح المطبوع: كان مكتوبًا «الطور البيني — لا انقسام». آخر كلمة في سطر الدكتور مكتوبة بسرعة وتُقرأ «داخلية» (أي الانقسام الداخلي) وليست «ثاني»."
    },
    "en": {
-    "q": "Panel (3) — set two: which phase and division type is shown?",
+    "q": "Panel (p08): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Diakinesis — meiosis I",
+     "Salivary-gland (polytene) chromosomes — endomitosis",
+     "Prophase — mitosis",
+     "Interphase — no division"
     ],
-    "a": 3,
-    "why": "Diakinesis — meiosis I. Count: cannot be determined, no chromosomes visible. Evidence: a pale, almost empty field with faint cell outlines. Verdict: cannot be determined from the image; the answer comes from the key, not the picture."
+    "a": 1,
+    "why": "Phase: Drosophila salivary-gland chromosomes — endomitosis — Type: endomitosis — chromosome replication without cell division — Count: not countable (giant polytene chromosomes) — Evidence: A pale almost-empty field with no clear cell outline — a salivary-gland chromosome squash, not an ordinary dividing cell. — Confirmed by the doctor's handwriting. Conflicts with the printed key (Interphase — no division). The last word of his line is written fast and reads endomitotic, not meiosis II."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "كروموسومات الغدد اللعابية حشرة الدروسوفيلا - ميوزي داخلية",
+    "where": "ورقة الدكتور — المجموعة الثانية، أعلى اليمين",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-09",
@@ -1580,30 +1620,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 4,
    "set": 2,
    "img": "panels/p09.jpg",
-   "key": "Diakinesis (meiosis I)",
+   "key": "Metaphase — meiosis II (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (4) — المجموعة الثانية: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p09): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
      "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
+     "الطور الاستوائي — الانقسام الميوزي الثاني (Metaphase II)",
+     "الطور النهائي — الانقسام الميوزي الأول (Telophase I)"
     ],
-    "a": 3,
-    "why": "الطور: الدور التشتتي — النوع: انقسام ميوزي أول — العدد: جسم داكن واحد في كل خلية — الدليل: خليتان متجاورتان في نفس النسيج، في كل واحدة جسم داكن، والخط الفاصل بينهما جدار خليتين مش صفيحة خلوية جديدة. — الحكم: محتمل."
+    "a": 2,
+    "why": "الطور: الطور الاستوائي — الانقسام الميوزي الثاني — النوع: ميوزي ثاني (Meiosis II) — العدد: كروموسوم واحد في كل خلية من الخليتين — الدليل: خليتان يفصلهما جدار (صفيحة خلوية) وفي كل واحدة جسم داكن واحد في الوسط. — بخط الدكتور: «استوائي - ميوزي ثاني». مؤكد — بخط الدكتور. تعارض مع المفتاح المطبوع: كان مكتوبًا «الطور النهائي — ميتوزي مع انقسام سيتوبلازمي». الصورة وحدها تحتمل النهائي، لكن خط الدكتور يقدم."
    },
    "en": {
-    "q": "Panel (4) — set two: which phase and division type is shown?",
+    "q": "Panel (p09): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
      "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Metaphase — mitosis",
+     "Metaphase — meiosis II",
+     "Telophase — meiosis I"
     ],
-    "a": 3,
-    "why": "Diakinesis — meiosis I. Count: one dark body per cell. Evidence: two adjacent cells in the same tissue, each with a dark body; the line between them is a cell wall, not a new cell plate. Verdict: plausible."
+    "a": 2,
+    "why": "Phase: Metaphase — meiosis II — Type: meiosis II — Count: one chromosome in each of the two cells — Evidence: Two cells separated by a wall (cell plate), each with one dark body at its centre. — Confirmed by the doctor's handwriting. Conflicts with the printed key (Telophase — mitosis with cytokinesis); the image alone allows telophase, but his writing governs."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "استوائي - ميوزي ثاني",
+    "where": "ورقة الدكتور — المجموعة الثانية، أعلى اليسار",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-10",
@@ -1612,30 +1657,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 5,
    "set": 2,
    "img": "panels/p10.jpg",
-   "key": "Diakinesis (meiosis I)",
+   "key": "Telophase — meiosis I (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (5) — المجموعة الثانية: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p10): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
      "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور البيني (Interphase)",
+     "الطور الاستوائي — الانقسام الميوزي الثاني (Metaphase II)",
+     "الطور النهائي — الانقسام الميوزي الأول (Telophase I)"
     ],
     "a": 3,
-    "why": "الطور: الدور التشتتي — النوع: انقسام ميوزي أول — العدد: كتلتان — الدليل: خلية زرقاء مستديرة بكتلتين داكنتين بلا جدار وبلا اختناق = بيفالنتان. — الحكم: محتمل."
+    "why": "الطور: الطور النهائي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: نواتان داخل خلية واحدة — الدليل: خلية مستديرة صبغتها زرقاء بها كتلتان داكنتان = نواتان، قبل انقسام السيتوبلازم. — بخط الدكتور: «نهائي ميوزي أول». مؤكد — بخط الدكتور. تعارض جزئي مع المفتاح المطبوع: «الطور النهائي المتأخر — ميتوزي» (الطور واحد، النوع مختلف)."
    },
    "en": {
-    "q": "Panel (5) — set two: which phase and division type is shown?",
+    "q": "Panel (p10): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
      "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Interphase",
+     "Metaphase — meiosis II",
+     "Telophase — meiosis I"
     ],
     "a": 3,
-    "why": "Diakinesis — meiosis I. Count: two masses. Evidence: a round blue cell with two dark masses, no wall and no cleavage = two bivalents. Verdict: plausible."
+    "why": "Phase: Telophase — meiosis I — Type: meiosis I — Count: two nuclei in one cell — Evidence: A round blue-stained cell with two dark masses — two nuclei before cytokinesis. — Confirmed by the doctor's handwriting. Partly conflicts with the printed key (late telophase — mitosis): same phase, different division type."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "نهائي ميوزي أول",
+    "where": "ورقة الدكتور — المجموعة الثانية، أسفل اليسار",
+    "verdict": "مؤكد"
+   }
   },
   {
    "id": "img-11",
@@ -1644,30 +1694,35 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 6,
    "set": 2,
    "img": "panels/p11.jpg",
-   "key": "Diakinesis (meiosis I)",
+   "key": "Tetrad — meiosis II (doctor's handwriting)",
    "ar": {
-    "q": "لوحة (6) — المجموعة الثانية: ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "q": "لوحة (p11): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "الطور الاستوائي — الانقسام الميتوزي (Metaphase)",
-     "الطور الانفصالي — الانقسام الميتوزي (Anaphase)",
-     "الطور النهائي — الانقسام الميتوزي (Telophase)",
-     "الدور التشتتي — الانقسام الميوزي الأول (Diakinesis)"
+     "الطور الانفصالي — الانقسام الميوزي الأول (Anaphase I)",
+     "الدور الرباعي — الانقسام الميوزي الثاني (Tetrad, meiosis II)",
+     "الدور الرباعي — الانقسام الميوزي الأول (Tetrad, meiosis I)",
+     "الطور النهائي — الانقسام الميوزي الثاني (Telophase II)"
     ],
-    "a": 3,
-    "why": "الطور: الدور التشتتي — النوع: انقسام ميوزي أول — العدد: أربع خلايا — الدليل: أربع خلايا أمّية للطلع متجاورة في كيس الطلع، كل واحدة بنواة صغيرة داكنة، وكلها في نفس المرحلة. — الحكم: مؤكد كأربع خلايا، والطور جاي من المفتاح."
+    "a": 1,
+    "why": "الطور: الدور الرباعي — الانقسام الميوزي الثاني — النوع: ميوزي ثاني (Meiosis II) — العدد: أربع خلايا (رباعي) — الدليل: أربع خلايا صغيرة مفصولة بجدران، كل واحدة بنواة صغيرة، كلها في نفس المرحلة. — بخط الدكتور: «رباعي - ميوزي ثاني». مؤكد — بخط الدكتور. تعارض جزئي مع المفتاح المطبوع: «الدور الرباعي — ميوزي أول» (الرباعي صحيح، لكن الدكتور يقول ميوزي ثاني)."
    },
    "en": {
-    "q": "Panel (6) — set two: which phase and division type is shown?",
+    "q": "Panel (p11): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
-     "Anaphase — mitosis",
-     "Telophase — mitosis",
-     "Diakinesis — meiosis I"
+     "Anaphase — meiosis I",
+     "Tetrad — meiosis II",
+     "Tetrad — meiosis I",
+     "Telophase II"
     ],
-    "a": 3,
-    "why": "Diakinesis — meiosis I. Count: four cells. Evidence: four adjacent pollen mother cells in the anther sac, each with a small dark nucleus, all at the same stage. Verdict: confirmed as four cells; the stage comes from the key."
+    "a": 1,
+    "why": "Phase: Tetrad (four cells) — meiosis II — Type: meiosis II — Count: four cells (a tetrad) — Evidence: Four small cells separated by walls, each with a small nucleus, all at the same stage. — Confirmed by the doctor's handwriting. Partly conflicts with the printed key (tetrad — meiosis I): tetrad correct, but he says meiosis II."
    },
-   "section": "panels"
+   "section": "panels",
+   "doctor": {
+    "text": "رباعي - ميوزي ثاني",
+    "where": "ورقة الدكتور — المجموعة الثانية، أسفل اليمين",
+    "verdict": "مؤكد"
+   }
   }
  ]
 };
