@@ -585,4 +585,18 @@
       }));
     } catch (e) {}
   }
+  /* ---------- عدّاد الزيارات (GoatCounter) ---------- */
+  (function () {
+    try {
+      var host = location.hostname, proto = location.protocol;
+      if (proto === 'file:' || !host) return;
+      if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || /\.local$/.test(host)) return;
+      if (document.querySelector('script[data-goatcounter]')) return;
+      var gc = document.createElement('script');
+      gc.async = true;
+      gc.setAttribute('data-goatcounter', 'https://mohamed-site.goatcounter.com/count');
+      gc.src = 'https://gc.zgo.at/count.js';
+      document.body.appendChild(gc);
+    } catch (e) {}
+  })();
 })();
