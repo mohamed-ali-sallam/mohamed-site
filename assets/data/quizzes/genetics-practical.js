@@ -12,8 +12,8 @@ window.QUIZ_DATA["genetics-practical"] = {
    "tf": 26,
    "mcq": 26,
    "essay": 7,
-   "img": 11,
-   "total": 70
+   "img": 12,
+   "total": 71
   },
   "sections": [
    {
@@ -38,7 +38,7 @@ window.QUIZ_DATA["genetics-practical"] = {
     "id": "panels",
     "ar": "خامساً/سادساً: لوحات الميكروسكوب",
     "en": "Fifth/Sixth: Microscopy panels",
-    "count": 11
+    "count": 12
    }
   ],
   "revised_ar": "اللوحات مصححة على مفتاح الدكتور (الدور الانفصالي والاستوائي والنهائي ميتوزي، والدور التشتتي ميوزي أول) — ٢٠ ديسمبر ٢٠٢٦.",
@@ -1361,33 +1361,33 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 2,
    "set": 1,
    "img": "panels/p02.jpg",
-   "key": "تمهيدي — ميوزي ثاني",
+   "key": "تمهيدي — ميوزي أول",
    "ar": {
     "q": "لوحة (p02): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "استوائي - ميوزي ثاني",
-     "نهائي ميوزي أول",
      "استوائي ميتوزي",
-     "تمهيدي - ميوزي ثاني"
+     "تمهيدي - ميوزي أول",
+     "تمهيدي - ميوزي ثاني",
+     "استوائي - ميوزي ثاني"
     ],
-    "a": 3,
-    "why": "الطور: الطور التمهيدي — الانقسام الميوزي الثاني — النوع: ميوزي ثاني (Meiosis II) — العدد: غير قابل للتحديد من الصورة (أجسام كروموسومية صغيرة ومبعثرة) — الدليل: كروموسومات قصيرة سميكة مبعثرة داخل الخلية، لم تصطف بعد على المحور الوسطي. — بخط الدكتور: «تمهيدي - ميوزي ثاني». مؤكد — بخط الدكتور. تعارض جزئي مع المفتاح المطبوع: «الطور التمهيدي — انقسام ميتوزي» (الطور واحد، نوع الانقسام مختلف)."
+    "a": 1,
+    "why": "الطور: الطور التمهيدي — النوع: الانقسام الميوزي الأول — العدد: غير قابل للتحديد من الصورة (أجسام كروموسومية صغيرة ومبعثرة) — الدليل: كروموسومات قصيرة سميكة مبعثرة داخل الخلية، لم تصطف بعد على المحور الوسطي. — بخط الدكتور: «تمهيدي - ميوزي أول» مكتوبة بالعرض على يسار الخلية في الصورة الأخيرة. — الحكم: مؤكد بخط الدكتور. تعارض مع المفتاح المطبوع: «الطور التمهيدي — انقسام ميتوزي» (الطور واحد، نوع الانقسام مختلف)."
    },
    "en": {
     "q": "Panel (p02): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — meiosis II",
-     "Telophase — meiosis I",
      "Metaphase — mitosis",
-     "Prophase — meiosis II"
+     "Prophase — meiosis I",
+     "Prophase — meiosis II",
+     "Metaphase — meiosis II"
     ],
-    "a": 3,
-    "why": "Phase: Prophase — meiosis II — Type: meiosis II — Count: not determinable from the image (small scattered chromosome bodies) — Evidence: Short thick chromosomes scattered inside the cell, not yet lined up at the equator. — Confirmed by the doctor's handwriting. Partly conflicts with the printed key (Prophase — mitosis): same phase, different division type."
+    "a": 1,
+    "why": "Phase: prophase — Type: meiosis I — Count: not determinable from the image (small scattered chromosome bodies) — Evidence: short thick chromosomes scattered in the cell, not yet at the equator. — The doctor wrote «تمهيدي - ميوزي أول» sideways to the left of the cell in the latest photo. — Verdict: confirmed by his handwriting; conflicts with the printed key (prophase — mitosis): same phase, different division type."
    },
    "section": "panels",
    "doctor": {
-    "text": "تمهيدي - ميوزي ثاني",
-    "where": "ورقة الدكتور — المجموعة الأولى، أعلى اليسار",
+    "text": "تمهيدي - ميوزي أول",
+    "where": "الصورة الأخيرة — مكتوبة بالعرض على يسار الخلية",
     "verdict": "مؤكد"
    }
   },
@@ -1472,34 +1472,34 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 5,
    "set": 1,
    "img": "panels/p05.jpg",
-   "key": "النهائي ميتوزي (من المفتاح المطبوع — غير مغطى بخط الدكتور)",
+   "key": "انفصالي — ميوزي أول",
    "ar": {
     "q": "لوحة (p05): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
      "نهائي ميوزي أول",
+     "انفصالي — ميوزي أول",
      "استوائي - ميوزي أول",
-     "استوائي ميتوزي",
-     "النهائي ميتوزي"
+     "استوائي ميتوزي"
     ],
-    "a": 3,
-    "why": "الطور: الطور النهائي — الانقسام الميتوزي (من المفتاح المطبوع، لا خطّ يد) — النوع: ميتوزي (Mitosis) — بحسب المفتاح المطبوع — العدد: كتلتان (نواتان) على القطبين — الدليل: خلية مستطيلة بكتلتين داكنتين على القطبين، والخلية بدأت تنقسم في الوسط. — لا يوجد خط بخط الدكتور على هذه اللوحة. محتمل — هذه اللوحة غير مغطاة بخط الدكتور (لا يوجد جواب له بجوارها في الصور الثلاث). أبقينا جواب المفتاح المطبوع: الطور النهائي — ميتوزي. راجعها لو الدكتور قالها في المحاضرة."
+    "a": 1,
+    "why": "الطور: الطور الانفصالي — النوع: الانقسام الميوزي الأول — العدد: مجموعتان على القطبين (نحو خمس كروماتيدات في كل قطب — غير مؤكد) — الدليل: خلية مستطيلة بكتلتين داكنتين على القطبين بينهما مسافة واسعة، والخلفية زرقاء. — بخط الدكتور: «انفصالي — ميوزي أول» مكتوبة بالعرض تحت الخلية في الصورة الجديدة. — الحكم: مؤكد بخط الدكتور (كانت مؤقتًا على المفتاح المطبوع). تعارض مع المفتاح المطبوع: «الطور النهائي — انقسام ميتوزي»."
    },
    "en": {
     "q": "Panel (p05): which phase and division type does the panel show?",
     "opts": [
      "Telophase — meiosis I",
+     "Anaphase — meiosis I",
      "Metaphase — meiosis I",
-     "Metaphase — mitosis",
-     "Telophase — mitosis"
+     "Metaphase — mitosis"
     ],
-    "a": 3,
-    "why": "Phase: Telophase — mitosis (printed key; no handwriting) — Type: mitosis, per the printed key — Count: two dark masses (two nuclei) at the poles — Evidence: An elongated cell with two dark masses at the poles, the cell starting to divide in the middle. — Tentative: this panel is not covered by the doctor's handwriting. The printed key's answer is kept (Telophase — mitosis); confirm it if he said otherwise in class."
+    "a": 1,
+    "why": "Phase: anaphase — Type: meiosis I — Count: two groups at the poles (about five chromatids each — not certain) — Evidence: an elongated cell with two dark masses at the poles, a wide gap between them, blue background. — The doctor wrote «انفصالي — ميوزي أول» sideways under the cell in the new photo. — Verdict: confirmed by his handwriting (previously carried on the printed key); the printed key said telophase — mitosis."
    },
    "section": "panels",
    "doctor": {
-    "text": null,
-    "where": "لا يوجد — اللوحة الوحيدة التي لم يكتب عليها الدكتور",
-    "verdict": "غير مغطى"
+    "text": "انفصالي — ميوزي أول",
+    "where": "الصورة الجديدة — مكتوبة بالعرض تحت الخلية",
+    "verdict": "مؤكد"
    }
   },
   {
@@ -1723,6 +1723,43 @@ window.QUIZ_DATA["genetics-practical"] = {
     "where": "ورقة الدكتور — المجموعة الثانية، أسفل اليمين",
     "verdict": "مؤكد"
    }
+  },
+  {
+   "id": "img-12",
+   "type": "img",
+   "num": 12,
+   "panel": 7,
+   "set": 2,
+   "img": "panels/p12.jpg",
+   "key": "تمهيدي — ميوزي ثاني",
+   "doctor": {
+    "text": "تمهيدي - ميوزي ثاني",
+    "where": "ورقة الدكتور — المجموعة الأولى، أعلى اليسار (الشكل الثاني عشر، مش في الـ١١ اللي في ورقتك)",
+    "verdict": "مؤكد"
+   },
+   "ar": {
+    "q": "لوحة (p12): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
+    "opts": [
+     "استوائي - ميوزي أول",
+     "تمهيدي - ميوزي ثاني",
+     "استوائي ميتوزي",
+     "تمهيدي - ميوزي أول"
+    ],
+    "a": 1,
+    "why": "الطور: الطور التمهيدي — النوع: الانقسام الميوزي الثاني — العدد: غير قابل للتحديد من الصورة (جسمان كروموسوميان ظاهران فقط، والبقية غير واضحة) — الدليل: جسمان معقوفان داكنان داخل خلية وردية باهتة، لم يصطفا على المحور، والإبرة داخلة من اليمين. — بخط الدكتور: «تمهيدي - ميوزي ثاني» فوق اللوحة على ورقة اللوحات. — الحكم: مؤكد بخط الدكتور. اللوحة دي مش من الـ١١ اللي في ورقتك — موجودة على ورقة الدكتور بس، والصورة أضعف من الباقي لأنها مأخوذة من صورة الورقة الكاملة."
+   },
+   "en": {
+    "q": "Panel (p12): which phase and division type does the panel show?",
+    "opts": [
+     "Metaphase — meiosis I",
+     "Prophase — meiosis II",
+     "Metaphase — mitosis",
+     "Prophase — meiosis I"
+    ],
+    "a": 1,
+    "why": "Phase: prophase — Type: meiosis II — Count: not determinable (only two chromosome bodies are clear) — Evidence: two dark hooked bodies in a pale pink cell, not yet at the equator, needle entering from the right. — The doctor wrote «تمهيدي - ميوزي ثاني» above the panel on his sheet. — Verdict: confirmed by his handwriting. This figure is not among the eleven on his own paper; it appears on the doctor's sheet, and the image is softer than the rest because it is cut from the full-page photo."
+   },
+   "section": "panels"
   }
  ]
 };

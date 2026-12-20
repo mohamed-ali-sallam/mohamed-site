@@ -205,11 +205,11 @@
     <div class="section-head">
       <div class="section-label">بنك الأسئلة</div>
       <h2 id="gp-title">بنك أسئلة الوراثة العملية</h2>
-      <p>٧٠ سؤال من ورقتك بالترتيب: ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١١ لوحة ميكروسكوب. كل سؤال بالعربي والإنجليزي، وبعد كل إجابة السبب.</p>
+      <p>٧١ سؤال: ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١٢ لوحة ميكروسكوب (منها شكل إضافي من ورقة الدكتور). كل سؤال بالعربي والإنجليزي، وبعد كل إجابة السبب.</p>
     </div>
     <div class="gp-bar">
-      <strong>٧٠ سؤال · ٤ أقسام</strong>
-      <span class="gp-score" id="gp-score">٠ من ٧٠</span>
+      <strong>٧١ سؤال · ٤ أقسام</strong>
+      <span class="gp-score" id="gp-score">٠ من ٧١</span>
       <button type="button" class="gp-reset" id="gp-reset">ابدأ من الأول</button>
     </div>
     <div id="gp-bank"><noscript><p class="empty-note">الأسئلة محتاجة تفعيل الجافاسكريبت في المتصفح.</p></noscript></div>
@@ -239,7 +239,7 @@
     answered = 0; correct = 0;
     Object.keys(state).forEach(function(k){ if (typeof state[k] === 'number') { answered++; if (state[k] >= 0) correct += state[k] ? 1 : 0; } });
     var s = document.getElementById('gp-score');
-    if (s) s.textContent = ar(answered) + ' من ٧٠' + (answered ? ' · ' + ar(correct) + ' صح' : '');
+    if (s) s.textContent = ar(answered) + ' من ' + ar(D.items.length) + (answered ? ' · ' + ar(correct) + ' صح' : '');
   }
   var TAG = { tf: 'صح / خطأ · True / False', mcq: 'اختيار من متعدد · MCQ', img: 'لوحة · Panel', essay: 'مقالي · Essay' };
 

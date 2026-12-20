@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v72';
+const CACHE = 'mohamed-site-v73';
 const CORE = [
   "./",
   "./index.html",
@@ -66,6 +66,7 @@ const CORE = [
   "./assets/media/quizzes/genetics-practical/p09.jpg",
   "./assets/media/quizzes/genetics-practical/p10.jpg",
   "./assets/media/quizzes/genetics-practical/p11.jpg",
+  "./assets/media/quizzes/genetics-practical/p12.jpg",
 
   "./assets/data/quizzes/communication.js",
   "./assets/img/subjects/management.webp",

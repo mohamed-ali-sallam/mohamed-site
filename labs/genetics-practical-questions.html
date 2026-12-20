@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بنك أسئلة الوراثة العملية — محمد سلام</title>
-<meta name="description" content="بنك أسئلة الوراثة العملية: ٧٠ سؤال من ورقة العملي — ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١١ لوحة ميكروسكوب، كل سؤال بالعربي والإنجليزي بالإجابة والسبب.">
+<meta name="description" content="بنك أسئلة الوراثة العملية: ٧١ سؤال — ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١٢ لوحة ميكروسكوب (منها شكل إضافي من ورقة الدكتور)، كل سؤال بالعربي والإنجليزي بالإجابة والسبب.">
 <meta name="theme-color" content="#0C3226">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="محمد سلام">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="بنك أسئلة الوراثة العملية — محمد سلام">
-<meta property="og:description" content="بنك أسئلة الوراثة العملية: ٧٠ سؤال من ورقة العملي — ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١١ لوحة ميكروسكوب، كل سؤال بالعربي والإنجليزي بالإجابة والسبب.">
+<meta property="og:description" content="بنك أسئلة الوراثة العملية: ٧١ سؤال — ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١٢ لوحة ميكروسكوب (منها شكل إضافي من ورقة الدكتور)، كل سؤال بالعربي والإنجليزي بالإجابة والسبب.">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -94,15 +94,15 @@
   <div class="wrap">
     <div class="breadcrumb"><a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../subjects/genetics.html">وراثة</a><span class="sep">/</span><a href="genetics.html">سيكشن عملي</a><span class="sep">/</span><span>بنك أسئلة الوراثة العملية</span></div>
     <h1>بنك أسئلة الوراثة العملية</h1>
-    <p class="lede">٧٠ سؤال من ورقتك بالترتيب: ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١١ لوحة ميكروسكوب. كل سؤال بالعربي والإنجليزي، وبعد كل إجابة السبب.</p>
+    <p class="lede">٧١ سؤال: ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١٢ لوحة ميكروسكوب (منها شكل إضافي من ورقة الدكتور). كل سؤال بالعربي والإنجليزي، وبعد كل إجابة السبب.</p>
     <p class="video-link"><a class="btn btn-ghost" href="genetics.html">ارجع للسيكشن العملي</a></p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <div class="gp-bar">
-      <strong>٧٠ سؤال · ٤ أقسام</strong>
-      <span class="gp-score" id="gp-score">٠ من ٧٠</span>
+      <strong>٧١ سؤال · ٤ أقسام</strong>
+      <span class="gp-score" id="gp-score">٠ من ٧١</span>
       <button type="button" class="gp-reset" id="gp-reset">ابدأ من الأول</button>
     </div>
     <div id="gp-bank"><noscript><p class="empty-note">الأسئلة محتاجة تفعيل الجافاسكريبت في المتصفح.</p></noscript></div>
@@ -126,7 +126,7 @@
     answered = 0; correct = 0;
     Object.keys(state).forEach(function(k){ if (typeof state[k] === 'number') { answered++; if (state[k] >= 0) correct += state[k] ? 1 : 0; } });
     var s = document.getElementById('gp-score');
-    if (s) s.textContent = ar(answered) + ' من ٧٠' + (answered ? ' · ' + ar(correct) + ' صح' : '');
+    if (s) s.textContent = ar(answered) + ' من ' + ar(D.items.length) + (answered ? ' · ' + ar(correct) + ' صح' : '');
   }
   var TAG = { tf: 'صح / خطأ · True / False', mcq: 'اختيار من متعدد · MCQ', img: 'لوحة · Panel', essay: 'مقالي · Essay' };
 
