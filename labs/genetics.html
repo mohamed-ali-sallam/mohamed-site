@@ -16,6 +16,61 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <script>document.documentElement.className += ' js';(function(){try{var m=localStorage.getItem('ms.mode'),f=localStorage.getItem('ms.fs');if(m==='dark')document.documentElement.setAttribute('data-mode','dark');if(f&&f!=='md')document.documentElement.setAttribute('data-fs',f);}catch(e){}})();</script>
 
+<style>
+.gp-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:10px 14px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.gp-bar strong{font-size:13px;color:var(--green-900)}
+.gp-bar .gp-score{font-size:12.5px;font-weight:700;color:var(--green-700);margin-inline-start:auto}
+.gp-reset{font:inherit;font-size:12px;font-weight:700;color:var(--clay-ink);background:var(--clay-soft);
+  border:1px solid #E4C6B5;border-radius:99px;padding:5px 12px;cursor:pointer}
+.gp-sec{margin:26px 0 10px}
+.gp-sec h2{font-family:var(--font);font-size:19px;color:#fff;background:var(--green-900);
+  border-radius:12px;padding:9px 14px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gp-sec h2 .en{font-family:var(--font);font-size:11.5px;font-weight:600;opacity:.82;direction:ltr}
+.gp-sec p{margin:0;font-size:12px;color:var(--ink-faint)}
+.gp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 15px 15px;margin:0 0 12px;box-shadow:var(--shadow-sm)}
+.gp-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gp-num{flex:none;width:26px;height:26px;border-radius:9px;background:var(--sage-soft);color:var(--green-800);
+  font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.gp-tag{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--ink-faint);
+  border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.gp-q{margin:0;font-size:15px;line-height:1.75;font-weight:700;color:var(--ink)}
+.gp-qen{margin:3px 0 0;font-size:12px;line-height:1.6;color:var(--ink-faint);direction:ltr;text-align:left}
+.gp-fig{margin:10px 0 2px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.gp-fig img{display:block;width:100%;height:auto}
+.gp-fig figcaption{font-size:11px;color:var(--ink-faint);padding:6px 10px;background:var(--paper-2)}
+.gp-opts{display:grid;gap:7px;margin-top:11px}
+.gp-opt{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;width:100%;text-align:right;
+  font:inherit;font-size:13.5px;line-height:1.6;color:var(--ink);
+  background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:9px 12px;cursor:pointer}
+.gp-opt:hover{border-color:var(--green-600)}
+.gp-opt .gp-oen{font-size:11.5px;color:var(--ink-faint);direction:ltr}
+.gp-opt.is-right{border-color:#5E8F76;background:#E1EEE7;color:#1D4433}
+.gp-opt.is-right .gp-oen{color:#3C6B54}
+.gp-opt.is-wrong{border-color:#C08A82;background:#F3E4E2;color:#6E2E27}
+.gp-opt.is-wrong .gp-oen{color:#8A5049}
+.gp-opt.is-dim{opacity:.5}
+.gp-opt:disabled{cursor:default}
+.gp-fb{margin-top:11px;padding:10px 12px;border-radius:12px;background:var(--paper-2);
+  border:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+.gp-fb.ok{border-color:#5E8F76;background:#E1EEE7}
+.gp-fb.no{border-color:#C08A82;background:#F3E4E2}
+.gp-fb b{display:block;margin-bottom:3px;color:var(--ink)}
+.gp-fb .gp-fben{display:block;margin-top:5px;direction:ltr;text-align:left;font-size:11.5px;color:var(--ink-faint)}
+.gp-reveal{font:inherit;font-size:12.5px;font-weight:700;color:var(--green-800);background:var(--sage-soft);
+  border:1px solid #BFD6C6;border-radius:99px;padding:7px 14px;margin-top:11px;cursor:pointer}
+.gp-model{margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
+.gp-model ol{margin:0;padding-inline-start:20px;font-size:12.8px;line-height:1.85;color:var(--ink-soft)}
+.gp-model ol li{margin-bottom:5px}
+.gp-model .gp-moen{margin:8px 0 0;padding:0;list-style:none;direction:ltr;text-align:left;
+  font-size:11.5px;line-height:1.7;color:var(--ink-faint)}
+.gp-model .gp-moen li{margin-bottom:3px}
+@media (max-width:480px){ .gp-q{font-size:14px} .gp-opt{font-size:13px} }
+#questions{scroll-margin-top:85px;padding-block-start:12px}
+#questions .gp-more{margin:24px 0 12px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -61,7 +116,7 @@
         <li>اختياري ١١: الإناث تخرج قبل الذكور بـ ٣–٥ ساعات (الفيديو قال ٨–١٠)</li>
         <li>الإحصاء: المتوسط ٦٫٢ والوسيط ٦٫٥ والمنوال ٦ و ٨ والمدى ٩ (الفيديو قال ٦٫٦)</li>
       </ul>
-      <a href="genetics-practical-questions.html" style="font-size:12px;font-weight:700;color:var(--green-700)">البنك المصحّح كامل من هنا</a>
+      <a href="#questions" style="font-size:12px;font-weight:700;color:var(--green-700)">البنك المصحّح كامل من هنا</a>
     </div>
     <div class="slot reveal is-filled" id="slot-zatona-genetics" data-slot="zatona:genetics:1" style="margin-bottom:18px">
       <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3h8l3.5 3.5V21h-11.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 11.5h5M9.5 15h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
@@ -145,24 +200,158 @@
   </div>
 </section>
 
-<section class="section" id="questions">
+<section class="section" id="questions" aria-labelledby="gp-title">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div class="section-label">بنك الأسئلة</div>
-      <h2>أسئلة سيكشن وراثة</h2>
-      <p>بنك الورقة العملية كامل (٧٠ سؤال بالعربي والإنجليزي)، وبنك السكشن بالنص (٥٢ سؤال).</p>
+      <h2 id="gp-title">بنك أسئلة الوراثة العملية</h2>
+      <p>٧٠ سؤال من ورقتك بالترتيب: ٢٦ صح وغلط، و٢٦ اختيار من متعدد، و٧ مقالي، و١١ لوحة ميكروسكوب. كل سؤال بالعربي والإنجليزي، وبعد كل إجابة السبب.</p>
     </div>
-    <ul class="subject-grid"><li><a class="subject-card is-accent" href="genetics-practical-questions.html">
-  <h3>بنك أسئلة الوراثة العملية</h3>
-  <p>ورقتك كاملة: ٢٦ صح وغلط، و٢٦ اختيار، و٧ مقالي، و١١ لوحة ميكروسكوب — عربي وإنجليزي مع السبب.</p>
-  <span class="subject-tags"><span class="chip chip-lab">سيكشن عملي</span><span class="chip">٧٠ سؤال</span><span class="chip">عربي / English</span></span>
-</a></li><li><a class="subject-card" href="genetics-questions.html">
+    <div class="gp-bar">
+      <strong>٧٠ سؤال · ٤ أقسام</strong>
+      <span class="gp-score" id="gp-score">٠ من ٧٠</span>
+      <button type="button" class="gp-reset" id="gp-reset">ابدأ من الأول</button>
+    </div>
+    <div id="gp-bank"><noscript><p class="empty-note">الأسئلة محتاجة تفعيل الجافاسكريبت في المتصفح.</p></noscript></div>
+    <p class="gp-more"><a class="btn btn-ghost" href="genetics-practical-questions.html">افتح البنك في صفحة مستقلة</a></p>
+    <ul class="subject-grid"><li><a class="subject-card" href="genetics-questions.html">
   <h3>بنك أسئلة السكشن</h3>
   <p>كل أسئلة السكشن بالنص، مع الإجابة والسبب.</p>
   <span class="subject-tags"><span class="chip chip-lab">سيكشن عملي</span><span class="chip">٥٢ سؤال</span></span>
 </a></li></ul>
   </div>
 </section>
+<script src="../assets/data/quizzes/genetics-practical.js"></script>
+<script>
+(function(){
+  var D = window.QUIZ_DATA && window.QUIZ_DATA['genetics-practical'];
+  var root = document.getElementById('gp-bank');
+  if (!D || !root) return;
+  var IMG = '../assets/media/quizzes/genetics-practical/';
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).split('').map(function(c){ return AR[+c] || c; }).join(''); }
+  var KEY = 'gpState:v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  var answered = 0, correct = 0;
+  function tally(){
+    answered = 0; correct = 0;
+    Object.keys(state).forEach(function(k){ if (typeof state[k] === 'number') { answered++; if (state[k] >= 0) correct += state[k] ? 1 : 0; } });
+    var s = document.getElementById('gp-score');
+    if (s) s.textContent = ar(answered) + ' من ٧٠' + (answered ? ' · ' + ar(correct) + ' صح' : '');
+  }
+  var TAG = { tf: 'صح / خطأ · True / False', mcq: 'اختيار من متعدد · MCQ', img: 'لوحة · Panel', essay: 'مقالي · Essay' };
+
+  function el(html){ var d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+
+  function paintCard(card, item, choice){
+    var isTF = item.type === 'tf';
+    var ans = item.ar.a;
+    var ansIdx = isTF ? (ans ? 0 : 1) : ans;
+    var choiceIdx = isTF ? (choice ? 0 : 1) : choice;
+    var right = (choice === ans);
+    var btns = card.querySelectorAll('.gp-opt');
+    Array.prototype.forEach.call(btns, function(b, k){
+      b.disabled = true;
+      if (k === ansIdx) b.classList.add('is-right');
+      else if (k === choiceIdx) b.classList.add('is-wrong');
+      else b.classList.add('is-dim');
+    });
+    var fb = card.querySelector('.gp-fb');
+    if (fb) {
+      var head = right ? 'صح ✔' : ('الإجابة الصحيحة: ' + (isTF ? (ans ? 'صح' : 'خطأ') : item.ar.opts[ans]));
+      fb.className = 'gp-fb ' + (right ? 'ok' : 'no');
+      fb.hidden = false;
+      fb.innerHTML = '<b>' + head + '</b>' + (item.ar.why || '') +
+        (item.en.why ? '<span class="gp-fben">' + item.en.why + '</span>' : '');
+    }
+    state[item.id] = right ? 1 : 0;
+    save(); tally();
+  }
+
+  function build(){
+    var html = '';
+    var bySec = {};
+    D.items.forEach(function(it){ (bySec[it.section] = bySec[it.section] || []).push(it); });
+    D.meta.sections.forEach(function(sec){
+      var items = bySec[sec.id] || [];
+      if (!items.length) return;
+      html += '<div class="gp-sec"><h2><span>' + sec.ar + '</span><span class="en">' + sec.en + '</span></h2>' +
+              '<p>' + ar(items.length) + ' سؤال</p></div>';
+      items.forEach(function(it){
+        var isTF = it.type === 'tf';
+        var body = '';
+        if (it.type === 'img' && it.img) {
+          var file = it.img.split('/').pop();
+          body += '<figure class="gp-fig"><img src="' + IMG + file + '" alt="لوحة ' + ar(it.panel || it.num) + ' — Panel ' + (it.panel || it.num) + '" loading="lazy" decoding="async">' +
+                  '<figcaption>لوحة ' + ar(it.panel || it.num) + ' · Panel ' + (it.panel || it.num) + '</figcaption></figure>';
+        }
+        body += '<p class="gp-q">' + it.ar.q + '</p><p class="gp-qen">' + it.en.q + '</p>';
+        if (it.type === 'essay') {
+          var mar = (it.ar.model || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
+          var men = (it.en.model || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
+          body += '<button type="button" class="gp-reveal">اعرض الإجابة النموذجية · Show model answer</button>' +
+                  '<div class="gp-model" hidden><ol>' + mar + '</ol><ul class="gp-moen">' + men + '</ul></div>';
+        } else {
+          var pairs = isTF
+            ? [[ 'صح', 'True', 1 ], [ 'خطأ', 'False', 0 ]]
+            : it.ar.opts.map(function(o, k){ return [ o, (it.en.opts && it.en.opts[k]) || '', k ]; });
+          var opts = pairs.map(function(p, k){
+            return '<button type="button" class="gp-opt" data-k="' + k + '"><span class="gp-oar">' + p[0] + '</span>' +
+                   (p[1] ? '<span class="gp-oen">' + p[1] + '</span>' : '') + '</button>';
+          }).join('');
+          body += '<div class="gp-opts">' + opts + '</div><div class="gp-fb" hidden></div>';
+        }
+        html += '<article class="gp-card" id="q-' + it.id + '" data-id="' + it.id + '">' +
+                '<div class="gp-head"><span class="gp-num">' + ar(it.num) + '</span><span class="gp-tag">' + TAG[it.type] + '</span></div>' +
+                body + '</article>';
+      });
+    });
+    root.innerHTML = html;
+  }
+
+  function wire(){
+    Array.prototype.forEach.call(root.querySelectorAll('.gp-card'), function(card){
+      var id = card.getAttribute('data-id');
+      var item = D.items.filter(function(x){ return x.id === id; })[0];
+      var reveal = card.querySelector('.gp-reveal');
+      if (reveal) {
+        reveal.addEventListener('click', function(){
+          var m = card.querySelector('.gp-model');
+          var open = m.hidden;
+          m.hidden = !open;
+          reveal.textContent = open ? 'اخفي الإجابة · Hide answer' : 'اعرض الإجابة النموذجية · Show model answer';
+          reveal.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        return;
+      }
+      var btns = card.querySelectorAll('.gp-opt');
+      Array.prototype.forEach.call(btns, function(b, k){
+        b.addEventListener('click', function(){
+          if (state[id] !== undefined) return;
+          var isTF = item.type === 'tf';
+          var choice = isTF ? (k === 0 ? true : false) : k;
+          paintCard(card, item, choice);
+        });
+      });
+      if (state[id] !== undefined) {
+        var isTF2 = item.type === 'tf';
+        var ch = isTF2 ? (state[id] === 1 ? item.ar.a : !item.ar.a) : (state[id] === 1 ? item.ar.a : (item.ar.a === 0 ? 1 : 0));
+        paintCard(card, item, ch);
+      }
+    });
+  }
+
+  build(); wire(); tally();
+  var rs = document.getElementById('gp-reset');
+  if (rs) rs.addEventListener('click', function(){
+    state = {}; save();
+    root.innerHTML = ''; build(); wire(); tally();
+    document.getElementById('questions').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+})();
+</script>
 
 <section class="section" id="files">
   <div class="wrap">
