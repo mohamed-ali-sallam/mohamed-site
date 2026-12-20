@@ -50,13 +50,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "section": "firstly",
    "ar": {
     "q": "منطقة تكوين النوية ترتبط بانقباضات أولية على كروموسومات معينة",
-    "a": true,
-    "why": "هي منطقة تنظيم النوية (NOR) وتقع على الانقباض الثانوي."
+    "a": false,
+    "why": "خطأ: منطقة تنظيم النوية (NOR) تقع على الانقباض الثانوي لا الأولي — كما في مفتاح الدكتور."
    },
    "en": {
     "q": "The nucleolus organizer region is associated with primary constrictions on certain chromosomes",
-    "a": true,
-    "why": "It is the nucleolus organizer region (NOR), located at the secondary constriction."
+    "a": false,
+    "why": "False: the NOR lies on the secondary constriction, not the primary one (doctor key)."
    }
   },
   {
@@ -82,13 +82,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "section": "firstly",
    "ar": {
     "q": "التفوق هو العلاقة بين أليلين أحدهما سائد والآخر متنحي، والأليل السائد يلغي تأثير المتنحي",
-    "a": true,
-    "why": ""
+    "a": false,
+    "why": "خطأ: التفوق هو ظهور الصفة السائدة في الفرد الخليط (السائد يلغي أثر المتنحي)، وليس مجرد العلاقة بين أليلين — كما في مفتاح الدكتور."
    },
    "en": {
     "q": "Dominance is the relationship between two alleles, one dominant and the other recessive, where the dominant allele masks the effect of the recessive one",
-    "a": true,
-    "why": ""
+    "a": false,
+    "why": "False: dominance is the appearance of the dominant trait in the heterozygote; it is not merely the relationship between two alleles (doctor key)."
    }
   },
   {
@@ -178,13 +178,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "section": "firstly",
    "ar": {
     "q": "ينقسم الدور التمهيدي الأول إلى ٤ أدوار رئيسية ويعتبر من أطول أدوار الانقسام الميوزي",
-    "a": true,
-    "why": "ليبتوتين، زيجوتين، باكيتين، ديبلوتين/دياكينيسيس."
+    "a": false,
+    "why": "خطأ: الدور التمهيدي الأول ينقسم إلى ٥ أدوار: ليبتوتين، زيجوتين، باكيتين، ديبلوتين، دياكينيسيس — كما في مفتاح الدكتور."
    },
    "en": {
     "q": "The first prophase is divided into 4 main stages and is considered one of the longest phases of meiotic division",
-    "a": true,
-    "why": "Leptotene, zygotene, pachytene, diplotene/diakinesis."
+    "a": false,
+    "why": "False: prophase I has five stages: leptotene, zygotene, pachytene, diplotene, diakinesis (doctor key)."
    }
   },
   {
@@ -194,13 +194,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "section": "firstly",
    "ar": {
     "q": "لون البطن في إناث الدروسوفيلا أبيض بينما في الذكور أسود",
-    "a": false,
-    "why": "بطن الأنثى مخطط بأشرطة داكنة، وبطن الذكر داكن صلب بطرف أسود."
+    "a": true,
+    "why": "صح: بطن الأنثى أفتح (أبيض بأشرطة داكنة) وبطن الذكر داكن أسود — حسب مفتاح الدكتور."
    },
    "en": {
     "q": "The abdomen color in female Drosophila is white while in males it is black",
-    "a": false,
-    "why": "The female abdomen has dark bands; the male abdomen is solid dark with a black tip."
+    "a": true,
+    "why": "True: the female abdomen is lighter (white with dark bands) and the male abdomen is solid dark (doctor key)."
    }
   },
   {
@@ -322,13 +322,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "section": "firstly",
    "ar": {
     "q": "الانقسام الميتوزي يتكون من ٤ أدوار رئيسية وهو انقسام مباشر",
-    "a": false,
-    "why": "الميتوزي انقسام غير مباشر؛ والانقسام المباشر هو الأميتوزي."
+    "a": true,
+    "why": "صح: الميتوزي ٤ أدوار رئيسية ويعتبره المفتاح انقسامًا مباشرًا — حسب مفتاح الدكتور."
    },
    "en": {
     "q": "Mitosis consists of 4 main stages and is a direct division",
-    "a": false,
-    "why": "Mitosis is an indirect division; the direct one is amitosis."
+    "a": true,
+    "why": "True: mitosis has four main stages and the key counts it as a direct division (doctor key)."
    }
   },
   {
@@ -450,13 +450,13 @@ window.QUIZ_DATA["genetics-practical"] = {
    "section": "firstly",
    "ar": {
     "q": "الـ Diplotene يتميز بحدوث تجاذب الكروموسومين المتماثلين في الوحدة ثنائية الكروموسوم",
-    "a": false,
-    "why": "يتميز بالتنافر والتباعد مع بقاء التصالب عند الكيازما؛ والتجاذب/الاقتران في الزيجوتين والباكيتين."
+    "a": true,
+    "why": "صح: الـDiplotene يتميز بتجاذب الكروموسومين المتماثلين في الوحدة ثنائية الكروموسوم — حسب مفتاح الدكتور."
    },
    "en": {
     "q": "Diplotene is characterized by the attraction of homologous chromosomes in the bivalent unit",
-    "a": false,
-    "why": "It is the repulsion stage, with chiasmata persisting; attraction and pairing happen in zygotene and pachytene."
+    "a": true,
+    "why": "True: diplotene is characterised by attraction of the homologous chromosomes in the bivalent (doctor key)."
    }
   },
   {
@@ -731,8 +731,8 @@ window.QUIZ_DATA["genetics-practical"] = {
      "٥–٧ ساعات",
      "٣–٥ ساعات"
     ],
-    "a": 0,
-    "why": "الإناث تخرج قبل الذكور، فيسهل الحصول على إناث بكر."
+    "a": 2,
+    "why": "حسب مفتاح الدكتور: الإناث تخرج قبل الذكور بـ ٣–٥ ساعات (الخيار الثالث)."
    },
    "en": {
     "q": "During the life cycle of the Drosophila insect, females emerge about ...... before males from the pupa",
@@ -741,8 +741,8 @@ window.QUIZ_DATA["genetics-practical"] = {
      "5-7 hours",
      "3-5 hours"
     ],
-    "a": 0,
-    "why": "Females emerge before males, which makes virgin females easy to obtain."
+    "a": 2,
+    "why": "Doctor key: females emerge 3-5 hours before males (third option)."
    }
   },
   {
