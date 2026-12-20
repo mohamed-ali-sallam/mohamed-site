@@ -358,7 +358,10 @@
         restored = false;
         if (answers[i] !== undefined && qs[i].t !== 'open') paint(answers[i]);
         setTimeout(function () {
-          try { root.scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); } catch (e) {}
+          try {
+            var y = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 90;
+            window.scrollTo({ top: y < 0 ? 0 : y, left: 0, behavior: 'auto' });
+          } catch (e) {}
         }, 60);
       }
     }
