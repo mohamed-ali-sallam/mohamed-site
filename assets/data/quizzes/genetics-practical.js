@@ -1435,34 +1435,34 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 4,
    "set": 1,
    "img": "panels/p04.jpg",
-   "key": "انفصالي — ميوزي أول",
+   "key": "انفصالي ميتوزي",
    "ar": {
     "q": "لوحة (p04): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
      "استوائي ميتوزي",
-     "انفصالي - ميوزي أول",
+     "انفصالي ميتوزي",
      "استوائي - ميوزي أول",
      "نهائي ميوزي أول"
     ],
     "a": 1,
-    "why": "الطور: الطور الانفصالي — الانقسام الميوزي الأول — النوع: ميوزي أول (Meiosis I) — العدد: مجموعتان متقابلتان (نحو ٥ كروماتيدات في كل قطب — غير مؤكد) — الدليل: مجموعتان من الكروماتيدات على شكل V هاجرتا إلى القطبين، وكل مجموعة منفصلة عن الأخرى. — بخط الدكتور: «انفصالي - ميوزي أول». مؤكد — بخط الدكتور. تعارض جزئي مع المفتاح المطبوع: «الطور الانفصالي — انقسام ميتوزي» (الطور واحد، نوع الانقسام مختلف)."
+    "why": "الطور: الطور الانفصالي — الانقسام الميتوزي — النوع: ميتوزي (Mitosis) — العدد: مجموعتان متقابلتان (نحو ٥ كروماتيدات في كل قطب — غير مؤكد) — الدليل: مجموعتان من الكروماتيدات على شكل V هاجرتا إلى القطبين، وكل مجموعة منفصلة عن الأخرى. — التصحيح المعتمد للوحة: «انفصالي ميتوزي» بدل «انفصالي ميوزي أول». يتفق مع المفتاح المطبوع: «الطور الانفصالي — انقسام ميتوزي»."
    },
    "en": {
     "q": "Panel (p04): which phase and division type does the panel show?",
     "opts": [
      "Metaphase — mitosis",
-     "Anaphase — meiosis I",
+     "Anaphase — mitosis",
      "Metaphase — meiosis I",
      "Telophase — meiosis I"
     ],
     "a": 1,
-    "why": "Phase: Anaphase — meiosis I — Type: meiosis I — Count: two opposing groups (about five chromatids per pole — not certain) — Evidence: Two V-shaped groups of chromatids migrating to the poles, clearly separated. — Confirmed by the doctor's handwriting. Partly conflicts with the printed key (Anaphase — mitosis): same phase, different division type."
+    "why": "Phase: Anaphase — mitosis — Type: mitosis — Count: two opposing groups (about five chromatids per pole — not certain) — Evidence: Two V-shaped groups of chromatids migrating to the poles, clearly separated. — Updated answer: anaphase (mitosis), replacing anaphase (meiosis I). This now agrees with the printed key (Anaphase — mitosis)."
    },
    "section": "panels",
    "doctor": {
-    "text": "انفصالي - ميوزي أول",
-    "where": "الصورة الثالثة — لوحة مكبرة (لقطة قريبة)",
-    "verdict": "مؤكد"
+    "text": null,
+    "where": "تصحيح لاحق للوحة (p04) من صاحب الورق",
+    "verdict": "تصحيح معتمد"
    }
   },
   {
