@@ -1472,33 +1472,33 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 5,
    "set": 1,
    "img": "panels/p05.jpg",
-   "key": "انفصالي — ميوزي أول",
+   "key": "نهائي ميتوزي",
    "ar": {
     "q": "لوحة (p05): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "نهائي ميوزي أول",
+     "نهائي ميتوزي",
      "انفصالي — ميوزي أول",
-     "استوائي - ميوزي أول",
+     "استوائي — ميوزي أول",
      "استوائي ميتوزي"
     ],
-    "a": 1,
-    "why": "الطور: الطور الانفصالي — النوع: الانقسام الميوزي الأول — العدد: مجموعتان على القطبين (نحو خمس كروماتيدات في كل قطب — غير مؤكد) — الدليل: خلية مستطيلة بكتلتين داكنتين على القطبين بينهما مسافة واسعة، والخلفية زرقاء. — بخط الدكتور: «انفصالي — ميوزي أول» مكتوبة بالعرض تحت الخلية في الصورة الجديدة. — الحكم: مؤكد بخط الدكتور (كانت مؤقتًا على المفتاح المطبوع). تعارض مع المفتاح المطبوع: «الطور النهائي — انقسام ميتوزي»."
+    "a": 0,
+    "why": "الطور: الطور النهائي — الانقسام الميتوزي — النوع: ميتوزي (Mitosis) — العدد: غير قابل للتحديد من الصورة — الدليل: خلية مستطيلة ممدودة بكتلتين داكنتين على القطبين بينهما مسافة واسعة، والخلية لسه ما انقسمت = طور نهائي قبل انقسام السيتوبلازم. — بخط الدكتور: «نهائي ميتوزي» مكتوبة بالعرض تحت الخلية في الصورة الجديدة؛ وبعد تدوير الصورة تظهر الكلمتان واضحتين: «نهائي» + «ميتوزي»، وليست «انفصالي ميوزي أول». — الحكم: مؤكد بخط الدكتور، ويتفق مع المفتاح المطبوع «الطور النهائي — انقسام ميتوزي». لا تعارض."
    },
    "en": {
     "q": "Panel (p05): which phase and division type does the panel show?",
     "opts": [
-     "Telophase — meiosis I",
+     "Telophase — mitosis",
      "Anaphase — meiosis I",
      "Metaphase — meiosis I",
      "Metaphase — mitosis"
     ],
-    "a": 1,
-    "why": "Phase: anaphase — Type: meiosis I — Count: two groups at the poles (about five chromatids each — not certain) — Evidence: an elongated cell with two dark masses at the poles, a wide gap between them, blue background. — The doctor wrote «انفصالي — ميوزي أول» sideways under the cell in the new photo. — Verdict: confirmed by his handwriting (previously carried on the printed key); the printed key said telophase — mitosis."
+    "a": 0,
+    "why": "Phase: Telophase — mitosis — Type: mitosis — Count: not determinable from the image — Evidence: an elongated stretched cell with two dark masses at the poles and a wide gap between them, the cell not yet divided = telophase before cytokinesis. — The doctor wrote «نهائي ميتوزي» sideways under the cell in the new photo; rotated, the two words read plainly as telophase + mitosis, not anaphase + meiosis I. — Verdict: confirmed by his handwriting, and it agrees with the printed key (telophase — mitosis). No conflict."
    },
    "section": "panels",
    "doctor": {
-    "text": "انفصالي — ميوزي أول",
-    "where": "الصورة الجديدة — مكتوبة بالعرض تحت الخلية",
+    "text": "نهائي ميتوزي",
+    "where": "الصورة الجديدة — مكتوبة بالعرض تحت الخلية (تُقرأ بعد تدوير الصورة)",
     "verdict": "مؤكد"
    }
   },
