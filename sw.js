@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v77';
+const CACHE = 'mohamed-site-v78';
 const CORE = [
   "./",
   "./index.html",
@@ -94,8 +94,23 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req).then(m => m || caches.match('./index.html'))));
     return;
   }
+  if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
+    // Revalidate against the network even when the browser HTTP cache has a copy.
+    const fresh = fetch(req, { cache: 'no-cache' });
+    e.waitUntil(fresh.then(r => {
+      if (!r.ok) return;
+      const copy = r.clone();
+      return caches.open(CACHE).then(c => c.put(req, copy));
+    }).catch(() => {}));
+    e.respondWith(fresh.catch(async error => {
+      const cached = await (await caches.open(CACHE)).match(req);
+      if (cached) return cached;
+      throw error;
+    }));
+    return;
+  }
   e.respondWith(caches.match(req).then(m => m || fetch(req).then(r => {
-    if (r.ok && (url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.png'))) {
+    if (r.ok && (url.pathname.endsWith('.svg') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.png'))) {
       const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp));
     }
     return r;
