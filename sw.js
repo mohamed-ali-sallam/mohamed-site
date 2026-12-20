@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v60';
+const CACHE = 'mohamed-site-v61';
 const CORE = [
   "./",
   "./index.html",
@@ -53,6 +53,20 @@ const CORE = [
   "./assets/data/quizzes/english.js",
   "./assets/data/quizzes/rural-society.js",
   "./assets/data/quizzes/rural-society-practicals-5-8.js",
+  "./labs/genetics-practical-questions.html",
+  "./assets/data/quizzes/genetics-practical.js",
+  "./assets/media/quizzes/genetics-practical/p01.jpg",
+  "./assets/media/quizzes/genetics-practical/p02.jpg",
+  "./assets/media/quizzes/genetics-practical/p03.jpg",
+  "./assets/media/quizzes/genetics-practical/p04.jpg",
+  "./assets/media/quizzes/genetics-practical/p05.jpg",
+  "./assets/media/quizzes/genetics-practical/p06.jpg",
+  "./assets/media/quizzes/genetics-practical/p07.jpg",
+  "./assets/media/quizzes/genetics-practical/p08.jpg",
+  "./assets/media/quizzes/genetics-practical/p09.jpg",
+  "./assets/media/quizzes/genetics-practical/p10.jpg",
+  "./assets/media/quizzes/genetics-practical/p11.jpg",
+
   "./assets/data/quizzes/communication.js",
   "./assets/img/subjects/management.webp",
   "./assets/img/subjects/genetics.webp",
