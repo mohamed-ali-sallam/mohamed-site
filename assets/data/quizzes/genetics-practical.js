@@ -1361,34 +1361,34 @@ window.QUIZ_DATA["genetics-practical"] = {
    "panel": 2,
    "set": 1,
    "img": "panels/p02.jpg",
-   "key": "تمهيدي — ميوزي أول",
+   "key": "تشتتي — ميوزي أول",
    "ar": {
     "q": "لوحة (p02): ما الطور ونوع الانقسام الظاهر في اللوحة؟",
     "opts": [
-     "استوائي ميتوزي",
+     "تشتتي — ميوزي أول",
      "تمهيدي - ميوزي أول",
-     "تمهيدي - ميوزي ثاني",
-     "استوائي - ميوزي ثاني"
+     "انفصالي - ميوزي أول",
+     "استوائي ميتوزي"
     ],
-    "a": 1,
-    "why": "الطور: الطور التمهيدي — النوع: الانقسام الميوزي الأول — العدد: غير قابل للتحديد من الصورة (أجسام كروموسومية صغيرة ومبعثرة) — الدليل: كروموسومات قصيرة سميكة مبعثرة داخل الخلية، لم تصطف بعد على المحور الوسطي. — بخط الدكتور: «تمهيدي - ميوزي أول» مكتوبة بالعرض على يسار الخلية في الصورة الأخيرة. — الحكم: مؤكد بخط الدكتور. تعارض مع المفتاح المطبوع: «الطور التمهيدي — انقسام ميتوزي» (الطور واحد، نوع الانقسام مختلف)."
+    "a": 0,
+    "why": "الطور: الدور التشتتي (Diakinesis) — النوع: الانقسام الميوزي الأول — العدد: غير قابل للتحديد من الصورة (أجسام كروموسومية صغيرة ومبعثرة) — الدليل: كروموسومات قصيرة سميكة مبعثرة في أنحاء النواة، كل واحدة باينة لوحدها وما فيش خيوط رفيعة متصلة بينها، ولسه ما اصطفوش على المحور. وده اللي يفرّقها عن التمهيدي: في التمهيدي الكروموسومات خيوط رفيعة متشابكة، وفي التشتتي بقت أجسام قصيرة سميكة منفصلة ومبعثرة جوه النواة. — التصحيح المعتمد للوحة: «تشتتي — ميوزي أول» بدل «تمهيدي ميوزي أول». تعارض مع المفتاح المطبوع: «الطور التمهيدي — انقسام ميتوزي» (الطور ونوع الانقسام الاتنين مختلفين)."
    },
    "en": {
     "q": "Panel (p02): which phase and division type does the panel show?",
     "opts": [
-     "Metaphase — mitosis",
+     "Diakinesis — meiosis I",
      "Prophase — meiosis I",
-     "Prophase — meiosis II",
-     "Metaphase — meiosis II"
+     "Anaphase — meiosis I",
+     "Metaphase — mitosis"
     ],
-    "a": 1,
-    "why": "Phase: prophase — Type: meiosis I — Count: not determinable from the image (small scattered chromosome bodies) — Evidence: short thick chromosomes scattered in the cell, not yet at the equator. — The doctor wrote «تمهيدي - ميوزي أول» sideways to the left of the cell in the latest photo. — Verdict: confirmed by his handwriting; conflicts with the printed key (prophase — mitosis): same phase, different division type."
+    "a": 0,
+    "why": "Phase: diakinesis — Type: meiosis I — Count: not determinable from the image (small scattered chromosome bodies) — Evidence: short thick chromosomes spread through the nucleus, each distinct with no fine threads between them and none yet at the equator. That is what separates diakinesis from prophase, where the chromosomes are fine tangled threads. — Updated answer: diakinesis (meiosis I), replacing prophase (meiosis I). This conflicts with the printed key (prophase — mitosis) on both phase and division type."
    },
    "section": "panels",
    "doctor": {
-    "text": "تمهيدي - ميوزي أول",
-    "where": "الصورة الأخيرة — مكتوبة بالعرض على يسار الخلية",
-    "verdict": "مؤكد"
+    "text": null,
+    "where": "تصحيح لاحق للوحة (p02)",
+    "verdict": "تصحيح معتمد"
    }
   },
   {
