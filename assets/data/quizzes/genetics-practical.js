@@ -1097,17 +1097,17 @@ window.QUIZ_DATA["genetics-practical"] = {
      "٤ ، ٩ ، ١٠",
      "٤ ، ١٠ ، ٩"
     ],
-    "a": 0,
+    "a": 1,
     "why": "G1 = ١٠ ساعات، S = ٩، G2 = ٤ (المجموع ٢٣ ساعة)."
    },
    "en": {
-    "q": "G1, S, G2 are essential stages of the cell cycle and last ...... hours respectively",
+    "q": "G2, S, G1 are essential stages of the cell cycle and last ...... hours respectively",
     "opts": [
      "10, 9, 4",
      "4, 9, 10",
      "4, 10, 9"
     ],
-    "a": 0,
+    "a": 1,
     "why": "G1 = 10 h, S = 9 h, G2 = 4 h (23 h in total)."
    }
   },
