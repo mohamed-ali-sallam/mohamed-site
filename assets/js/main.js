@@ -234,7 +234,11 @@
     var sets = setsOf(data);
     var si = 0, qs = [], i = 0, score = 0, locked = false, choices = [];
     var answers = {}, saved = loadState(slug), restored = false, eggShown = false;
-    QSTATE[slug] = { sets: sets, idx: 0 };
+    try {
+      var wantSet = (new URLSearchParams(location.search)).get('set');
+      if (wantSet) for (var ws = 0; ws < sets.length; ws++) if (sets[ws].id === wantSet) { si = ws; break; }
+    } catch (e) {}
+    QSTATE[slug] = { sets: sets, idx: si };
 
     function setBestShown() { return getBest(slug); }
 
@@ -403,7 +407,7 @@
       tabs.className = 'quiz-tabs';
       tabs.setAttribute('role', 'tablist');
       tabs.innerHTML = sets.map(function (st, k) {
-        return '<button type="button" class="quiz-tab" role="tab" data-set="' + k + '" aria-selected="' + (k === 0) + '">' +
+        return '<button type="button" class="quiz-tab" role="tab" data-set="' + k + '" aria-selected="' + (k === si) + '">' +
           '<strong>' + st.title + '</strong><span>' + ar((st.questions || []).length) + ' سؤال</span></button>';
       }).join('');
       root.parentNode.insertBefore(tabs, root);
