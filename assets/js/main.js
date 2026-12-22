@@ -394,6 +394,10 @@
         i = Math.min(Math.max(parseInt(saved.i, 10) || 0, 0), qs.length - 1);
         restored = (i > 0 || Object.keys(answers).length > 0);
       }
+      try {
+        var wantQ = parseInt((new URLSearchParams(location.search)).get('q'), 10);
+        if (wantQ > 0) { i = Math.min(wantQ - 1, qs.length - 1); restored = false; }
+      } catch (e) {}
       saved = null;
       renderQuestion();
       if (restored) {
