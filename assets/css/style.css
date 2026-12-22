@@ -790,3 +790,31 @@ li{margin-bottom:.4em}
 .subject-lab:hover .subject-lab-arrow{transform:translateY(3px)}
 .subject-lab:hover .subject-lab-text{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:560px){.subject-lab{font-size:16px;margin-top:12px}}
+
+/* ---------- inline question bank on subject pages ---------- */
+.qa-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.qa-item{background:var(--card,#fffdf7);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.qa-item.is-hidden{display:none}
+.qa>summary{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px;padding:14px 15px;cursor:pointer;list-style:none;min-height:56px}
+.qa>summary::-webkit-details-marker{display:none}
+.qa>summary::marker{content:""}
+.qa-num{font-family:var(--display);font-size:13px;color:var(--gold-700,#A8863F);font-weight:700;padding-top:2px}
+.qa-text{font-size:14.5px;line-height:1.85;color:var(--ink)}
+.qa-kind{font-size:10.5px;color:var(--ink-faint);border:1px solid var(--line-2);border-radius:999px;padding:3px 8px;white-space:nowrap;align-self:center}
+.qa[open]>summary{border-bottom:1px solid var(--line)}
+.qa[open] .qa-text{color:var(--ink)}
+.qa-body{padding:12px 15px 15px}
+.qa-opts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.qa-opts li{font-size:14px;line-height:1.7;color:var(--ink-soft);padding:7px 11px;border:1px solid var(--line);border-radius:10px}
+.qa-opts li.is-right{color:var(--green-800,#14503A);background:rgba(20,80,58,.07);border-color:rgba(20,80,58,.3);font-weight:700}
+.qa-tick{color:var(--green-700,#1B6B4C);font-weight:700;margin-inline-end:6px}
+.qa-answer{margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--ink)}
+.qa-why{margin:0;font-size:13px;line-height:1.85;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:9px}
+.qa-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qa-foot .btn{flex:1 1 auto;justify-content:center}
+[data-mode="dark"] .qa-item{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.12)}
+[data-mode="dark"] .qa-text{color:#E9EFE9}
+[data-mode="dark"] .qa-opts li{color:#CBD6CB;border-color:rgba(255,255,255,.14)}
+[data-mode="dark"] .qa-opts li.is-right{color:#BFE8CE;background:rgba(120,200,150,.10);border-color:rgba(120,200,150,.35)}
+[data-mode="dark"] .qa-why{color:#AFBDAF;border-top-color:rgba(255,255,255,.14)}
+[data-mode="dark"] .qa-kind{color:#9FB09F;border-color:rgba(255,255,255,.16)}
