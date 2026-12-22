@@ -20,6 +20,14 @@
   background:#0B2418;color:#F7F1E3;min-height:clamp(520px,82vh,740px)}
 .hero-bg{position:absolute;inset:0;z-index:-2;
   background:url("assets/img/hero/light-desktop.jpg") 50% 50%/cover no-repeat}
+/* the reaching figure, sitting low on the right of the daylight scene */
+.hero-zombie{position:absolute;right:-15%;bottom:-11%;z-index:0;width:min(58vw,265px);height:auto;
+  pointer-events:none;user-select:none;
+  filter:saturate(.9) brightness(.66) contrast(1.05) sepia(.09) drop-shadow(0 18px 30px rgba(10,22,14,.45));
+  -webkit-mask-image:radial-gradient(118% 98% at 60% 74%,#000 50%,rgba(0,0,0,.55) 80%,transparent 100%);
+  mask-image:radial-gradient(118% 98% at 60% 74%,#000 50%,rgba(0,0,0,.55) 80%,transparent 100%)}
+@media (min-width:900px){.hero-zombie{right:-2%;bottom:-19%;width:min(23vw,300px)}}
+[data-mode="dark"] .hero-zombie{display:none}
 .hero-scrim{position:absolute;inset:0;z-index:-1;
   background:
     linear-gradient(180deg,rgba(7,26,17,.34) 0%,rgba(7,26,17,.10) 34%,rgba(7,26,17,.56) 100%),
@@ -133,6 +141,7 @@ body.home-hero .band{display:none}
 
 <section class="hero-stage">
   <div class="hero-bg" role="img" aria-label="مبنى كلية الزراعة وقت الغروب بضوء ذهبي، ومجسمات بشرية بقفافيل بيضاء في الحديقة قدّامه"></div>
+  <img class="hero-zombie" src="assets/img/hero/hero-zombie.png" alt="" aria-hidden="true" decoding="async">
   <div class="hero-scrim"></div>
   <div class="hero-edge-top" aria-hidden="true">
     <svg class="hero-wave-top" viewBox="0 0 390 72" preserveAspectRatio="none">
