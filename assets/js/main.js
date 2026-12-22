@@ -311,7 +311,7 @@
           '<span class="quiz-score">' + ar(score) + ' صح</span>' +
         '</div>' +
         (q.img ? '<figure class="quiz-figure"><img src="' + q.img + '" alt="' + (q.imgAlt || 'صورة السؤال') + '" decoding="async"></figure>' : '') +
-        (q.t === 'tf' ? '<span class="quiz-type">صح / غلط</span>' : '') +
+        (q.t === 'tf' ? '<span class="quiz-type">صح / غلط</span>' : (root.closest('#questions') ? '<span class="quiz-type">اختيار من متعدد</span>' : '')) +
         '<h3 class="quiz-q">' + q.q + '</h3>' +
         '<ul class="quiz-opts">' + opts + '</ul>' +
         '<div class="quiz-fb" hidden aria-live="polite"></div>' +
