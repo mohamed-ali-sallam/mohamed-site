@@ -864,3 +864,16 @@ main{overflow-x:clip}
 [data-mode="dark"] #questions .quiz-fb{background:#152720;border-color:rgba(255,255,255,.1);color:#CBD6CB}
 [data-mode="dark"] #questions .quiz-fb.is-right{background:#16301F;border-color:#3E7A52}
 [data-mode="dark"] #questions .quiz-fb.is-wrong{background:#33201A;border-color:#8A4A32}
+
+
+/* New course artwork beside each subject heading */
+.subject-hero h1{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;width:fit-content;max-width:100%}
+.subject-hero h1::after{content:"";display:block;flex:0 0 70px;width:70px;height:70px;border:1px solid var(--line);border-radius:18px;background-color:var(--paper-2);background-position:center;background-repeat:no-repeat;background-size:cover;box-shadow:0 7px 18px rgba(12,50,38,.12)}
+.subject-hero[data-last-subject="اجتماع ريفي"] h1::after{background-image:url("../img/subjects/cover-rural-society.jpg")}
+.subject-hero[data-last-subject="إنجليزي"] h1::after{background-image:url("../img/subjects/cover-english.jpg")}
+.subject-hero[data-last-subject="نبات"] h1::after{background-image:url("../img/subjects/cover-botany.jpg")}
+.subject-hero[data-last-subject="وراثة"] h1::after{background-image:url("../img/subjects/cover-genetics.jpg")}
+.subject-hero[data-last-subject="إدارة وتسويق"] h1::after{background-image:url("../img/subjects/cover-management.jpg")}
+.subject-hero[data-last-subject="كيمياء"] h1::after{background-image:url("../img/subjects/cover-chemistry.jpg")}
+.subject-hero[data-last-subject="مهارات التواصل"] h1::after{background-image:url("../img/subjects/cover-communication.jpg")}
+@media(min-width:900px){.subject-hero h1::after{flex-basis:86px;width:86px;height:86px}}
