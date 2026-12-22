@@ -34,6 +34,7 @@
 .hero-name{font-family:var(--display);font-weight:700;color:#FCF7EA;
   font-size:clamp(28px,3.3vw,47px);line-height:1.36;margin:0 0 16px;
   text-shadow:0 2px 20px rgba(4,18,11,.6)}
+.hero-green{color:#8FD98A}
 .hero-heart{color:#8FD98A;font-weight:400}
 .hero-div{display:flex;align-items:center;gap:9px;color:#D8B77A;margin:0 0 18px;line-height:0}
 .hero-div::before,.hero-div::after{content:"";height:1px;width:62px;flex:none;
@@ -45,11 +46,25 @@
 .hero-note{margin:0 0 22px;font-size:12.5px;color:rgba(252,247,234,.74)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero-cta .btn{padding:14px 26px;font-weight:700}
-.hero-cta .btn-cream{background:#F4EAD6;color:#0C3226;border:1px solid #E3C68C;
-  box-shadow:0 14px 28px -20px rgba(0,0,0,.75)}
-.hero-cta .btn-cream:hover{background:#FBF4E4;border-color:#EBD2A2}
-.hero-cta .btn-line{background:rgba(10,38,24,.30);color:#F7F1E3;border:1px solid rgba(244,234,214,.6)}
-.hero-cta .btn-line:hover{border-color:rgba(244,234,214,.9);background:rgba(10,38,24,.46)}
+.hero-cta .btn-cream{background:#14432C;color:#F7F1E3;border:1px solid #1D5A3B;
+  box-shadow:0 16px 30px -22px rgba(0,0,0,.9)}
+.hero-cta .btn-cream:hover{background:#1A5335;border-color:#256B47}
+.hero-cta .btn-line{background:rgba(250,246,237,.94);color:#12352A;border:1px solid #DCC69B}
+.hero-cta .btn-line:hover{background:#FFFDF6;border-color:#C9A96A}
+
+/* photo edge: cream wave with a gold hairline, pale leaves at the bottom left */
+.hero-stage{overflow:hidden}
+.hero-edge{position:absolute;left:0;right:0;bottom:-1px;z-index:2;pointer-events:none}
+.hero-edge-top{position:absolute;left:0;right:0;top:-1px;z-index:2;pointer-events:none}
+.hero-wave-top{display:block;width:100%;height:54px}
+.hero-wave{display:block;width:100%;height:64px}
+.hero-leaves{position:absolute;left:0;bottom:-18px;width:170px;height:185px;opacity:.5}
+[data-mode="dark"] .wave-fill{fill:#0F1714}
+[data-mode="dark"] .wave-line{stroke:#8C7442}
+[data-mode="dark"] .hero-leaves{opacity:.16}
+.head-leaf{position:absolute;top:-10px;left:-26px;width:150px;height:150px;opacity:.75;pointer-events:none;z-index:0}
+[data-mode="dark"] .head-leaf{opacity:.12}
+.header-inner>*:not(.head-leaf){position:relative;z-index:1}
 
 [data-mode="dark"] .hero-stage{background:#08180F}
 [data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/night-desktop.jpg")}
@@ -61,7 +76,7 @@
 [data-mode="dark"] .hero-name{color:#FCF8EE;text-shadow:0 2px 30px rgba(0,0,0,.6)}
 [data-mode="dark"] .hero-line{color:#DCE6DC;text-shadow:0 1px 16px rgba(0,0,0,.6)}
 [data-mode="dark"] .hero-note{color:rgba(236,242,236,.66)}
-[data-mode="dark"] .hero-cta .btn-cream{background:#17452C;color:#F6EFE2;border-color:rgba(216,183,122,.6);
+[data-mode="dark"] .hero-cta .btn-cream{background:#1B4B31;color:#F6EFE2;border-color:rgba(216,183,122,.6);
   box-shadow:0 16px 30px -22px rgba(0,0,0,.95)}
 [data-mode="dark"] .hero-cta .btn-cream:hover{background:#1C5233;border-color:rgba(216,183,122,.85)}
 [data-mode="dark"] .hero-cta .btn-line{background:transparent;color:#F1EBDD;border-color:rgba(216,183,122,.55)}
@@ -70,10 +85,13 @@
 @media (max-width:760px){
   .hero-stage{display:flex;align-items:stretch;min-height:calc(100vh - 66px);min-height:calc(100svh - 66px)}
   .hero-bg{background-image:url("assets/img/hero/light-mobile.jpg");background-position:50% 26%}
-  .hero-inner{display:flex;align-items:flex-end;padding-block:76px 38px}
+  .hero-inner{display:flex;align-items:flex-end;padding-block:76px 84px}
   .hero-copy{max-width:none;margin:0;width:100%}
   .hero-emblem{margin-bottom:12px}
   .hero-emblem svg{width:38px;height:38px}
+  .hero-wave{height:52px}
+  .hero-leaves{width:140px;height:155px;left:-2px;bottom:-14px}
+  .hero-wave-top{height:44px}
   .hero-kicker{font-size:12px;margin-bottom:12px}
   .hero-name{font-size:clamp(28px,8.3vw,37px);line-height:1.4;margin-bottom:14px}
   .hero-div{margin-bottom:14px}
@@ -92,6 +110,7 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-header">
   <div class="wrap header-inner">
+    <svg class="head-leaf" viewBox="0 0 150 150" fill="none" aria-hidden="true"><path d="M-6 96C22 70 52 52 92 26" stroke="#E2D6B8" stroke-width="2" stroke-linecap="round"/><path d="M92 26c-26-4-44-20-47-46 26 3 43 19 47 46Z" fill="#E9DFC6"/><path d="M62 50c-24-8-39-27-38-51 24 8 38 26 38 51Z" fill="#EDE3CC"/><path d="M30 74c-22-10-34-30-30-53 22 10 32 29 30 53Z" fill="#E9DFC6"/></svg>
     <a class="brand" href="index.html" aria-label="محمد سلام — الرئيسية">
       <span class="brand-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22V9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 10c-2.2 0-3.8-1.6-3.8-3.8C10.4 6.2 12 7.8 12 10Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 6.2 12 7.8 12 10Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 14c-2.2 0-3.8-1.6-3.8-3.8C10.4 10.2 12 11.8 12 14Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 10.2 12 11.8 12 14Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 18c-2.2 0-3.8-1.6-3.8-3.8C10.4 14.2 12 15.8 12 18Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 14.2 12 15.8 12 18Z" stroke="currentColor" stroke-width="1.2"/></svg></span>
       <span class="brand-text"><strong>محمد سلام</strong><small>شرح زراعة وتكنولوجيا حيوية</small></span>
@@ -110,11 +129,17 @@
 <section class="hero-stage">
   <div class="hero-bg" role="img" aria-label="مبنى كلية الزراعة وقت الغروب بضوء ذهبي، ومجسمات بشرية بقفافيل بيضاء في الحديقة قدّامه"></div>
   <div class="hero-scrim"></div>
+  <div class="hero-edge-top" aria-hidden="true">
+    <svg class="hero-wave-top" viewBox="0 0 390 72" preserveAspectRatio="none">
+      <path class="wave-fill" d="M0 0H390V30C330 12 268 52 196 44C124 36 66 8 0 26Z" fill="#FAF6ED"/>
+      <path class="wave-line" d="M0 26C66 8 124 36 196 44C268 52 330 12 390 30" fill="none" stroke="#C9A96A" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="hero-emblem" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M12 22V9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 10c-2.2 0-3.8-1.6-3.8-3.8C10.4 6.2 12 7.8 12 10Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 6.2 12 7.8 12 10Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 14c-2.2 0-3.8-1.6-3.8-3.8C10.4 10.2 12 11.8 12 14Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 10.2 12 11.8 12 14Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 18c-2.2 0-3.8-1.6-3.8-3.8C10.4 14.2 12 15.8 12 18Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 14.2 12 15.8 12 18Z" stroke="currentColor" stroke-width="1.2"/></svg></span>
       <p class="hero-kicker">سبع مواد · شرح وملخصات</p>
-      <h1 class="hero-name">كل محاضرة وكل ملف<br>وأكتر… في مكان واحد<br>منظم وممتع <span class="hero-heart">♡</span></h1>
+      <h1 class="hero-name">كل محاضرة وكل ملف<br>وأكتر… في مكان واحد<br><span class="hero-green">منظم وممتع <span class="hero-heart">♡</span></span></h1>
       <div class="hero-div" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22V9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 10c-2.2 0-3.8-1.6-3.8-3.8C10.4 6.2 12 7.8 12 10Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 6.2 12 7.8 12 10Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 14c-2.2 0-3.8-1.6-3.8-3.8C10.4 10.2 12 11.8 12 14Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 10.2 12 11.8 12 14Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 18c-2.2 0-3.8-1.6-3.8-3.8C10.4 14.2 12 15.8 12 18Zm0 0c2.2 0 3.8-1.6 3.8-3.8C13.6 14.2 12 15.8 12 18Z" stroke="currentColor" stroke-width="1.2"/></svg></div>
       <p class="hero-line">مواد كلية الزراعة، مرتبة مادة مادة: فيديوهات شرح، وملخصات مكتوبة، وسكاشن عملية لأربع مواد. مفيش ملفات متعتّرة، ومفيش «فين الملخص».</p>
       <p class="hero-note">إعداد محمد علي زيدان سلام</p>
@@ -125,6 +150,21 @@
         <a class="btn btn-line" href="about.html">عنّي</a>
       </div>
     </div>
+  </div>
+  <div class="hero-edge" aria-hidden="true">
+    <svg class="hero-leaves" viewBox="0 0 220 240" fill="none" preserveAspectRatio="xMinYMax meet">
+      <path d="M26 236C64 178 96 138 168 78" stroke="#DCCEAF" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M168 78c-34-6-58-27-62-62 34 4 57 26 62 62Z" fill="#E7DCC2"/>
+      <path d="M132 118c-30-12-48-36-46-68 30 12 47 36 46 68Z" fill="#EADFC7"/>
+      <path d="M96 160c-28-16-42-42-36-72 28 16 41 42 36 72Z" fill="#E7DCC2"/>
+      <path d="M64 196c-26-18-36-46-27-74 26 18 35 45 27 74Z" fill="#EDE3CC"/>
+      <path d="M150 96c26-18 40-45 34-76-26 18-38 45-34 76Z" fill="#E3D7BC"/>
+      <path d="M112 140c25-20 37-48 29-78-25 20-35 47-29 78Z" fill="#E7DCC2"/>
+    </svg>
+    <svg class="hero-wave" viewBox="0 0 390 72" preserveAspectRatio="none">
+      <path class="wave-fill" d="M0 30C70 56 132 12 214 20C286 27 340 52 390 40V72H0Z" fill="#FAF6ED"/>
+      <path class="wave-line" d="M0 30C70 56 132 12 214 20C286 27 340 52 390 40" fill="none" stroke="#C9A96A" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+    </svg>
   </div>
 </section>
 <div class="band" style="background-image:url('data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='26' viewBox='0 0 64 26'%3E%3Cg fill='none' stroke='%23C3B08B' stroke-width='1'%3E%3Cpath d='M0 13h22M42 13h22'/%3E%3Cpath d='M32 7l6 6-6 6-6-6z'/%3E%3C/g%3E%3C/svg%3E')" aria-hidden="true"></div>
