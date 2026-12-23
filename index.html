@@ -15,11 +15,12 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-/* ===== home hero: green-gold daylight in light mode, night storm in dark ===== */
+/* ===== home hero: the final-nights art in both modes; the scrim carries the copy ===== */
 .hero-stage{position:relative;isolation:isolate;display:flex;align-items:center;
   background:#0B2418;color:#F7F1E3;min-height:clamp(520px,82vh,740px)}
-.hero-bg{position:absolute;inset:0;z-index:-2;
-  background:url("assets/img/hero/light-desktop.jpg") 50% 50%/cover no-repeat}
+.hero-bg{position:absolute;inset:0;z-index:-2;background-color:#08170E;
+  background-image:url("assets/img/hero/final-desktop.jpg");
+  background-position:0 50%;background-size:auto 100%;background-repeat:no-repeat}
 .hero-scrim{position:absolute;inset:0;z-index:-1;
   background:
     linear-gradient(180deg,rgba(7,26,17,.34) 0%,rgba(7,26,17,.10) 34%,rgba(7,26,17,.56) 100%),
@@ -72,7 +73,7 @@ body.home-hero .band{display:none}
 .header-inner>*:not(.head-leaf){position:relative;z-index:1}
 
 [data-mode="dark"] .hero-stage{background:#08180F}
-[data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/dark-desktop.jpg");background-position:0% 60%}
+[data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/final-desktop.jpg");background-position:0 50%}
 [data-mode="dark"] .hero-scrim{
   background:
     linear-gradient(180deg,rgba(4,12,8,.30) 0%,rgba(4,12,8,.10) 26%,rgba(4,12,8,0) 44%),
@@ -89,7 +90,7 @@ body.home-hero .band{display:none}
 
 @media (max-width:760px){
   .hero-stage{display:flex;align-items:stretch;min-height:calc(100vh - 66px);min-height:calc(100svh - 66px)}
-  .hero-bg{background-image:url("assets/img/hero/light-mobile.jpg");background-position:50% 26%}
+  .hero-bg{background-color:#0F0E0A;background-image:url("assets/img/hero/final-mobile.jpg");background-position:50% 0;background-size:100% auto}
   .hero-inner{display:flex;align-items:flex-end;padding-block:76px 84px}
   .hero-copy{max-width:none;margin:0;width:100%}
   .hero-emblem{margin-bottom:12px}
@@ -105,7 +106,7 @@ body.home-hero .band{display:none}
   .hero-cta{gap:10px}
   .hero-cta .btn{flex:1 1 auto;justify-content:center;padding:13px 16px}
   [data-mode="dark"] .hero-stage{background:#08180F}
-  [data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/dark-mobile.jpg");background-position:0% 50%}
+  [data-mode="dark"] .hero-bg{background-color:#0F0E0A;background-image:url("assets/img/hero/final-mobile.jpg");background-position:50% 0;background-size:100% auto}
   [data-mode="dark"] .hero-scrim{background:
     linear-gradient(180deg,rgba(4,12,8,.50) 0%,rgba(4,12,8,.20) 17%,rgba(4,12,8,.02) 32%,rgba(4,12,8,0) 44%,rgba(4,12,8,.24) 58%,rgba(4,12,8,.58) 76%,rgba(4,12,8,.72) 100%)}
 }
