@@ -27,7 +27,7 @@
     else document.documentElement.setAttribute('data-fs', f);
     $$('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-fs') === (f || 'md') ? 'true' : 'false'); });
   }
-  applyMode(store('ms.mode') || 'light');
+  applyMode(store('ms.mode') || 'dark');
   applyFs(store('ms.fs') || 'md');
   var tg = $('[data-mode-toggle]');
   if (tg) tg.addEventListener('click', function () {
