@@ -72,11 +72,11 @@ body.home-hero .band{display:none}
 .header-inner>*:not(.head-leaf){position:relative;z-index:1}
 
 [data-mode="dark"] .hero-stage{background:#08180F}
-[data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/night-desktop.jpg");background-position:12% 50%}
+[data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/dark-desktop.jpg");background-position:0% 60%}
 [data-mode="dark"] .hero-scrim{
   background:
-    linear-gradient(180deg,rgba(6,16,11,.50) 0%,rgba(6,16,11,.20) 34%,rgba(6,16,11,.46) 100%),
-    linear-gradient(270deg,rgba(6,16,11,.95) 0%,rgba(6,16,11,.78) 36%,rgba(6,16,11,.15) 70%,rgba(6,16,11,0) 100%)}
+    linear-gradient(180deg,rgba(4,12,8,.30) 0%,rgba(4,12,8,.10) 26%,rgba(4,12,8,0) 44%),
+    linear-gradient(270deg,rgba(4,12,8,.80) 0%,rgba(4,12,8,.50) 30%,rgba(4,12,8,.10) 55%,rgba(4,12,8,0) 72%)}
 [data-mode="dark"] .hero-emblem{color:#D8B77A}
 [data-mode="dark"] .hero-name{color:#FCF8EE;text-shadow:0 2px 30px rgba(0,0,0,.6)}
 [data-mode="dark"] .hero-line{color:#DCE6DC;text-shadow:0 1px 16px rgba(0,0,0,.6)}
@@ -105,7 +105,9 @@ body.home-hero .band{display:none}
   .hero-cta{gap:10px}
   .hero-cta .btn{flex:1 1 auto;justify-content:center;padding:13px 16px}
   [data-mode="dark"] .hero-stage{background:#08180F}
-  [data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/night-mobile-tall.jpg");background-position:10% 26%}
+  [data-mode="dark"] .hero-bg{background-image:url("assets/img/hero/dark-mobile.jpg");background-position:0% 50%}
+  [data-mode="dark"] .hero-scrim{background:
+    linear-gradient(180deg,rgba(4,12,8,.50) 0%,rgba(4,12,8,.20) 17%,rgba(4,12,8,.02) 32%,rgba(4,12,8,0) 44%,rgba(4,12,8,.24) 58%,rgba(4,12,8,.58) 76%,rgba(4,12,8,.72) 100%)}
 }
 </style>
 <script>document.documentElement.className += ' js';(function(){try{var m=localStorage.getItem('ms.mode'),f=localStorage.getItem('ms.fs');try{m=JSON.parse(m);}catch(e){}if(m!=='light')document.documentElement.setAttribute('data-mode','dark');if(f&&f!=='md')document.documentElement.setAttribute('data-fs',f);}catch(e){}})();</script>
