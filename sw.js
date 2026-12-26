@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v109';
+const CACHE = 'mohamed-site-v110';
 const CORE = [
   "./",
   "./index.html",
@@ -31,6 +31,7 @@ const CORE = [
   "./subjects/rural-society.html",
   "./subjects/communication.html",
   "./quizzes/management.html",
+  "./quizzes/management-model.html",
   "./quizzes/genetics.html",
   "./quizzes/chemistry.html",
   "./quizzes/botany.html",
