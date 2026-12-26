@@ -449,6 +449,9 @@ main{overflow-x:clip}
 .essay h3{font-family:var(--font);font-size:14px;font-weight:700;line-height:1.8;margin:0 0 10px;display:flex;gap:9px;align-items:flex-start}
 .essay-n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--clay-soft);color:var(--clay-ink);display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
 .essay-btn{font-family:var(--font);font-size:12px;font-weight:700;color:var(--green-700);background:var(--sage-soft);border:1px solid transparent;border-radius:999px;padding:8px 14px;cursor:pointer}
+.essays .essay-sec{background:transparent;border:0;box-shadow:none;padding:18px 2px 2px}
+.essay-sec h3{font-family:var(--font);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--clay);margin:0;display:flex;align-items:center;gap:10px}
+.essay-sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .essay-btn:hover{border-color:var(--sage)}
 .essay-a{margin-top:12px;padding:13px 14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line);font-size:12.5px;line-height:1.95;color:var(--ink-soft)}
 .quiz-type{font-size:10px;font-weight:700;color:var(--clay);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--paper-2);white-space:nowrap}

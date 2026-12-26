@@ -204,8 +204,12 @@
     var st = QSTATE[slug];
     var list = (st && st.sets[st.idx] && st.sets[st.idx].essays) || [];
     if (!list.length) { box.innerHTML = ''; return; }
-    box.innerHTML = list.map(function (e, n) {
-      return '<li class="essay"><h3><span class="essay-n">' + ar(n + 1) + '</span><span>' + e.q + '</span></h3>' +
+    var n = 0, prevSec = null;
+    box.innerHTML = list.map(function (e) {
+      var out = '';
+      if (e.sec && e.sec !== prevSec) { out += '<li class="essay-sec"><h3>' + e.sec + '</h3></li>'; n = 0; prevSec = e.sec; }
+      n++;
+      return out + '<li class="essay"><h3><span class="essay-n">' + ar(n) + '</span><span>' + e.q + '</span></h3>' +
         '<button type="button" class="essay-btn" aria-expanded="false">شوف الإجابة النموذجية</button>' +
         '<div class="essay-a" hidden>' + e.answer + '</div></li>';
     }).join('');
@@ -300,6 +304,8 @@
         return;
       }
       choices = q.t === 'tf' ? ['صح', 'غلط'] : q.opts;
+      var typeTxt = q.t === 'tf' ? 'صح / غلط' : (root.closest('#questions') ? 'اختيار من متعدد' : '');
+      if (q.topic) typeTxt = typeTxt ? typeTxt + ' · ' + q.topic : q.topic;
       var opts = choices.map(function (o, k) {
         return '<li><button type="button" class="opt" data-i="' + k + '">' +
           '<span class="opt-key">' + KEYS[k] + '</span><span class="opt-t">' + o + '</span></button></li>';
@@ -311,7 +317,7 @@
           '<span class="quiz-score">' + ar(score) + ' صح</span>' +
         '</div>' +
         (q.img ? '<figure class="quiz-figure"><img src="' + q.img + '" alt="' + (q.imgAlt || 'صورة السؤال') + '" decoding="async"></figure>' : '') +
-        (q.t === 'tf' ? '<span class="quiz-type">صح / غلط</span>' : (root.closest('#questions') ? '<span class="quiz-type">اختيار من متعدد</span>' : '')) +
+        (typeTxt ? '<span class="quiz-type">' + typeTxt + '</span>' : '') +
         '<h3 class="quiz-q">' + q.q + '</h3>' +
         '<ul class="quiz-opts">' + opts + '</ul>' +
         '<div class="quiz-fb" hidden aria-live="polite"></div>' +
