@@ -307,10 +307,21 @@
 
   /* ---------- الخطة والعدّاد ---------- */
   var exBox = $('[data-exams]');
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStamp() { var n = new Date(); return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate()); }
+  function examTimeLabel(hhmm) {
+    var parts = String(hhmm || '13:00').split(':');
+    var h = parseInt(parts[0], 10); if (isNaN(h)) h = 13;
+    var m = parseInt(parts[1], 10); if (isNaN(m)) m = 0;
+    var suffix = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return ar(h12) + ':' + (m < 10 ? '٠' + ar(m) : ar(m)) + ' ' + suffix;
+  }
   if (exBox) {
     var cfg = window.SITE_CONFIG || {};
     var exams = cfg.exams || {};
     var totals = cfg.totals || {};
+    var examTimes = cfg.examTimes || {};
     var note = $('[data-exam-note]');
     var any = false;
     var rows = Object.keys(totals).sort(function (a, b) {
@@ -320,18 +331,19 @@
       var date = exams[slug];
       if (!date) return '<li class="exam-row is-off"><span class="exam-name">' + name + '</span><span class="exam-days">لسه مش محدد</span></li>';
       any = true;
-      var d = new Date(date + 'T' + ((cfg.examTime || '15:00')) + ':00');
+      var d = new Date(date + 'T' + ((cfg.examTime || '13:00')) + ':00');
       var days = Math.ceil((d - new Date()) / 86400000);
+      var isToday = date === todayStamp();
       var title = (cfg.examTitles || {})[slug] || name;
       var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
       var dd = new Date(date + 'T00:00:00');
       var dateStr = ar(dd.getDate()) + ' ' + months[dd.getMonth()];
       return '<li class="exam-row"><span class="exam-main"><span class="exam-name">' + title + '</span> ' +
-        '<span class="exam-date">' + dateStr + ' · ' + ar(3) + ':٠٠ م</span></span>' +
-        '<span class="exam-days">' + (days > 0 ? ar(days) + ' يوم' : 'النهاردة') + ' <small>' + name + '</small></span></li>';
+        '<span class="exam-date">' + dateStr + (examTimes[slug] ? ' · ' + examTimeLabel(examTimes[slug]) : '') + '</span></span>' +
+        '<span class="exam-days">' + (isToday ? 'النهاردة' : (days > 0 ? ar(days) + ' يوم' : 'النهاردة')) + ' <small>' + name + '</small></span></li>';
     });
     exBox.innerHTML = rows.join('');
-    if (note) note.textContent = any ? 'العدّاد بيتحدّث لوحده، والتواريخ من ملف الإعدادات.' : 'التواريخ لسه مش متحددة — أول ما توصل بتتكتب في assets/data/config.js في مكان واحد.';
+    if (note) note.textContent = any ? (cfg.examNote || 'العدّاد بيتحدّث لوحده، والتواريخ من ملف الإعدادات.') : 'التواريخ لسه مش متحددة — أول ما توصل بتتكتب في assets/data/config.js في مكان واحد.';
   }
   var planBox = $('[data-plan]');
   if (planBox) {

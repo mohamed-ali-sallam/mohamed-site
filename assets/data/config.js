@@ -23,8 +23,9 @@ window.SITE_CONFIG = {
     "rural-society":   "علم الاجتماع الريفي",
     "communication":   "مهارات الاتصال"
   },
-  examTime: "15:00",
-  examNote: "الامتحان من ٣:٠٠ م لـ٥:٣٠ م — مبنى كلية الزراعة، الدور الرابع والخامس.",
+  examTime: "13:00",
+  examTimes: { "management": "13:00" },
+  examNote: "الامتحان الساعة ١:٠٠ م.",
   plan: { minutesPerDay: 90 },
   schedule: [],
   totals: {"management": 5, "genetics": 6, "chemistry": 6, "botany": 6, "english": 4, "rural-society": 6, "communication": 4}
