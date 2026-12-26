@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v111';
+const CACHE = 'mohamed-site-v112';
 const CORE = [
   "./",
   "./index.html",
@@ -48,6 +48,7 @@ const CORE = [
   "./assets/data/cards.js",
   "./assets/data/glossary.js",
   "./assets/img/favicon.svg",
+  "./assets/data/quizzes/management-marwa.js",
   "./assets/data/quizzes/management.js",
   "./assets/data/quizzes/genetics.js",
   "./assets/data/quizzes/chemistry.js",
