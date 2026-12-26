@@ -309,6 +309,12 @@
   var exBox = $('[data-exams]');
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function todayStamp() { var n = new Date(); return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate()); }
+  function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+  function daysUntil(dateStr) {
+    var p = String(dateStr).split('-');
+    var target = new Date(+p[0], (+p[1]) - 1, +p[2]).getTime();
+    return Math.round((target - dayStart(new Date())) / 86400000);
+  }
   function examTimeLabel(hhmm) {
     var parts = String(hhmm || '13:00').split(':');
     var h = parseInt(parts[0], 10); if (isNaN(h)) h = 13;
@@ -331,16 +337,14 @@
       var date = exams[slug];
       if (!date) return '<li class="exam-row is-off"><span class="exam-name">' + name + '</span><span class="exam-days">لسه مش محدد</span></li>';
       any = true;
-      var d = new Date(date + 'T' + ((cfg.examTime || '13:00')) + ':00');
-      var days = Math.ceil((d - new Date()) / 86400000);
-      var isToday = date === todayStamp();
+      var days = daysUntil(date);
       var title = (cfg.examTitles || {})[slug] || name;
       var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
       var dd = new Date(date + 'T00:00:00');
       var dateStr = ar(dd.getDate()) + ' ' + months[dd.getMonth()];
       return '<li class="exam-row"><span class="exam-main"><span class="exam-name">' + title + '</span> ' +
         '<span class="exam-date">' + dateStr + (examTimes[slug] ? ' · ' + examTimeLabel(examTimes[slug]) : '') + '</span></span>' +
-        '<span class="exam-days">' + (isToday ? 'النهاردة' : (days > 0 ? ar(days) + ' يوم' : 'النهاردة')) + ' <small>' + name + '</small></span></li>';
+        '<span class="exam-days">' + (days === 0 ? 'النهاردة' : (days > 0 ? ar(days) + ' يوم' : 'عدّى')) + ' <small>' + name + '</small></span></li>';
     });
     exBox.innerHTML = rows.join('');
     if (note) note.textContent = any ? (cfg.examNote || 'العدّاد بيتحدّث لوحده، والتواريخ من ملف الإعدادات.') : 'التواريخ لسه مش متحددة — أول ما توصل بتتكتب في assets/data/config.js في مكان واحد.';
@@ -355,7 +359,7 @@
       var total = cfg2.totals[slug];
       var done = Object.keys(progress).filter(function (k) { return k.indexOf(':' + slug + ':') !== -1 && progress[k]; }).length;
       var left = Math.max(0, total - done);
-      var days = Math.max(1, Math.ceil((new Date(date + 'T00:00:00') - new Date()) / 86400000));
+      var days = Math.max(1, daysUntil(date));
       var perDay = Math.ceil(left / days);
       rows2.push('<li class="plan-row"><strong>' + ((window.SUBJECTS_NAMES || {})[slug] || slug) + '</strong><span>' + ar(left) + ' فاضل</span><span>' + ar(days) + ' يوم</span><span class="plan-per">' + (left ? ar(perDay) + ' في اليوم' : 'خلصت') + '</span></li>');
     });
