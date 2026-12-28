@@ -202,9 +202,13 @@
     var d = (window.QUIZ_DATA || {})[slug];
     return (d && d.subject) || slug;
   }
+  function plainQ(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
   function addMistake(rec) {
     var list = store('ms.mistakes') || [];
-    for (var i = 0; i < list.length; i++) if (list[i].q === rec.q) return;
+    var key = rec.qt || plainQ(rec.q);
+    for (var i = 0; i < list.length; i++) if ((list[i].qt || plainQ(list[i].q)) === key) return;
     list.unshift(rec);
     store('ms.mistakes', list.slice(0, 300));
   }
@@ -216,13 +220,14 @@
       if (!fb) return;
       var qEl = $('.quiz-q', box);
       if (!qEl) return;
-      var q = qEl.textContent.trim();
+      var qHtml = qEl.innerHTML.trim();
+      var q = qEl.textContent.replace(/\s+/g, ' ').trim();
       if (seen === q) return;
       seen = q;
       var wrong = $('.opt.is-wrong .opt-t', box);
       var right = $('.opt.is-right .opt-t', box);
       var why = fb.textContent.replace($('.fb-head', fb) ? $('.fb-head', fb).textContent : '', '').trim();
-      addMistake({ q: q, right: right ? right.textContent.trim() : '', wrong: wrong ? wrong.textContent.trim() : '', why: why, slug: slug, subject: slugName(slug), at: Date.now() });
+      addMistake({ q: qHtml, qt: q, right: right ? right.textContent.trim() : '', wrong: wrong ? wrong.textContent.trim() : '', why: why, slug: slug, subject: slugName(slug), at: Date.now() });
     });
     mo.observe(box, { childList: true, subtree: true });
   });
@@ -237,8 +242,8 @@
       mBox.innerHTML = '<div class="mk-head"><span>' + ar(list.length) + ' سؤال</span><button type="button" class="btn btn-ghost" data-clear-mistakes>امسح الكل</button></div>' +
         '<ul class="mk-list">' + list.map(function (m) {
           return '<li class="mk-item"><p class="mk-q">' + m.q + '</p>' +
-            '<p class="mk-line mk-right"><span>الصح</span>' + m.right + '</p>' +
-            (m.wrong ? '<p class="mk-line mk-wrong"><span>اللي اخترته</span>' + m.wrong + '</p>' : '') +
+            '<p class="mk-line mk-right"><span>الصح</span><bdi>' + m.right + '</bdi></p>' +
+            (m.wrong ? '<p class="mk-line mk-wrong"><span>اللي اخترته</span><bdi>' + m.wrong + '</bdi></p>' : '') +
             (m.why ? '<p class="mk-why">' + m.why + '</p>' : '') +
             '<p class="mk-src">' + m.subject + ' · <a href="' + ROOT + 'quizzes/' + m.slug + '.html">صفحة الأسئلة</a></p></li>';
         }).join('') + '</ul>';
