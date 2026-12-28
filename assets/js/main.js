@@ -308,7 +308,7 @@
       if (q.topic) typeTxt = typeTxt ? typeTxt + ' · ' + q.topic : q.topic;
       var opts = choices.map(function (o, k) {
         return '<li><button type="button" class="opt" data-i="' + k + '">' +
-          '<span class="opt-key">' + KEYS[k] + '</span><span class="opt-t">' + o + '</span></button></li>';
+          '<span class="opt-key">' + KEYS[k] + '</span><span class="opt-t" dir="auto">' + o + '</span></button></li>';
       }).join('');
       root.innerHTML =
         '<div class="quiz-top">' +
@@ -344,7 +344,7 @@
       if (fb) {
         fb.hidden = false;
         fb.className = 'quiz-fb ' + (right ? 'is-right' : 'is-wrong');
-        fb.innerHTML = '<span class="fb-head">' + (right ? 'صح ✔' : 'الإجابة الصحيحة: ' + choices[q.a]) + '</span>' +
+        fb.innerHTML = '<span class="fb-head">' + (right ? 'صح ✔' : 'الإجابة الصحيحة: <bdi>' + choices[q.a] + '</bdi>') + '</span>' +
           (q.why ? q.why : '');
       }
       var nx = root.querySelector('.quiz-next');
