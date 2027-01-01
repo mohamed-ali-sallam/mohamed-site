@@ -1,5 +1,5 @@
 /* خدمة العمل أوفلاين — غيّر رقم النسخة مع كل تحديث مهم */
-const CACHE = 'mohamed-site-v118';
+const CACHE = 'mohamed-site-v119';
 const CORE = [
   "./",
   "./index.html",
@@ -41,6 +41,7 @@ const CORE = [
   "./quizzes/communication.html",
   "./assets/css/style.css",
   "./assets/css/fonts.css",
+  "./assets/css/bank.css",
   "./assets/js/main.js",
   "./assets/js/features.js",
   "./assets/js/search-index.js",
@@ -72,6 +73,9 @@ const CORE = [
   "./assets/media/quizzes/genetics-practical/p12.jpg",
 
   "./assets/data/quizzes/communication.js",
+  "./assets/data/quizzes/communication-bank.js",
+  "./assets/js/bank.js",
+  "./assets/media/docs/communication/bank-tawasol.pdf",
   "./assets/img/subjects/management.webp",
   "./assets/img/subjects/genetics.webp",
   "./assets/img/subjects/chemistry.webp",

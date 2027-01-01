@@ -14,6 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/bank.css">
 <script>document.documentElement.className += ' js';(function(){try{var m=localStorage.getItem('ms.mode'),f=localStorage.getItem('ms.fs');try{m=JSON.parse(m);}catch(e){}if(m!=='light')document.documentElement.setAttribute('data-mode','dark');if(f&&f!=='md')document.documentElement.setAttribute('data-fs',f);}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"مهارات التواصل","inLanguage":"ar","author":{"@type":"Person","name":"محمد علي زيدان سلام"}}</script>
 </head>
@@ -48,11 +49,23 @@
       </div>
     </div>
     <p class="subject-desc">أساسيات التواصل والاستماع، والعرض التقديمي، والعمل مع فريق، والجزء النظري اللي بيتسأل في الامتحان.</p>
-    <div class="meta-row"><span class="chip">فيديو</span><span class="chip">ملخص</span><button class="btn btn-ghost btn-share" type="button" data-share><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> مشاركة</button></div>
+    <div class="meta-row"><span class="chip">فيديو</span><span class="chip">ملخص</span><a class="chip" href="#bank">بنك ٢٣٦ سؤال</a><button class="btn btn-ghost btn-share" type="button" data-share><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> مشاركة</button></div>
     <div class="subj-progress" data-subj-progress="communication">
       <div class="sp-bar"><span></span></div>
       <small class="sp-text">لسه مفيش حاجة متعلّمة</small>
     </div>
+  </div>
+</section>
+
+<section class="section" id="bank">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-label">بنك الأسئلة التفاعلي</div>
+      <h2>بنك مهارات التواصل — ٢٣٦ سؤال</h2>
+      <p>سبع محاضرات، وجوه كل محاضرة تلات مجموعات: صح وغلط، اختياري، ومقالي. اختار الإجابة وتشوف الصح على طول، والموقع بيحفظ لك اللي حليته.</p>
+    </div>
+    <noscript><p class="empty-note">البنك التفاعلي محتاج تفعيل الجافاسكريبت في المتصفح.</p></noscript>
+    <div class="tb-wrap reveal" data-tawasol-bank></div>
   </div>
 </section>
 
@@ -100,7 +113,19 @@
       <h2>ملفات مهارات التواصل</h2>
       <p>ملفات المادة اللي تفتحها أو تنزّلها في أي وقت.</p>
     </div>
-    <p class="empty-note reveal">لسه مفيش ملفات أو PDF للمادة دي.</p>
+    <ul class="slots"><li class="slot reveal is-filled" data-slot="doc:communication:bank">
+  <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3h8l3.5 3.5V21h-11.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 11.5h5M9.5 15h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+  <div class="slot-body">
+    <h3>بنك الأسئلة الشامل — مهارات التواصل (PDF)</h3>
+    <p>٤١ صفحة: الـ٢٣٦ سؤال في المحاضرات السبع، مقسّمين صح وغلط واختياري ومقالي · ١ ميجا</p>
+    <a class="slot-open" href="../assets/media/docs/communication/bank-tawasol.pdf" target="_blank" rel="noopener">افتح الملف <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="slot-foot">
+      <a class="dl-btn" href="../assets/media/docs/communication/bank-tawasol.pdf" download>حمّل</a>
+      <button type="button" class="wa-btn" data-share-file="../assets/media/docs/communication/bank-tawasol.pdf" data-share-title="بنك الأسئلة الشامل — مهارات التواصل">واتساب</button>
+    </div>
+  </div>
+  <span class="slot-state is-on">متاح</span>
+</li></ul>
   </div>
 </section>
 
@@ -210,6 +235,8 @@
 <script src="../assets/data/glossary.js" defer></script>
 <script src="../assets/js/search-index.js" defer></script>
 <script src="../assets/data/quizzes/communication.js" defer></script>
+<script src="../assets/data/quizzes/communication-bank.js" defer></script>
+<script src="../assets/js/bank.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/features.js" defer></script>
 <script data-goatcounter="https://mohamed-site.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
