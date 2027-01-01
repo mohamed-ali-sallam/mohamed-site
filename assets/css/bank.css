@@ -1,5 +1,7 @@
 /* ===== بنك مهارات التواصل التفاعلي ===== */
 .tb-wrap{display:grid;gap:14px}
+.tb-note{margin:-6px 0 16px;font-size:12px;font-weight:700;color:var(--ink-faint)}
+.tb-note a{color:var(--green-700);text-decoration:underline;text-underline-offset:3px}
 .tb-pills{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .tb-pill{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;align-items:flex-start;text-align:start;
   font-family:var(--font);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;
